@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نور بوك | Noor Book</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#0f172a;color:#fff}
+body.light{background:#f1f5f9;color:#000}
+header{background:#1e293b;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+body.light header{background:#fff}
+.logo{font-size:24px;font-weight:900;color:#facc15}
+.logo span{color:#fff} body.light .logo span{color:#000}
+nav{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+nav button{background:#334155;color:#fff;border:none;padding:7px 12px;border-radius:20px;cursor:pointer;font-size:13px}
+nav button.active{background:#facc15;color:#000;font-weight:700}
+.container{max-width:900px;margin:auto;padding:14px}
+.card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
+body.light .card{background:#fff;box-shadow:0 2px 10px #0001}
+.btn{background:#facc15;color:#000;border:none;padding:12px;width:100%;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+.btn2{background:#22c55e;color:#fff;border:none;padding:9px 13px;border-radius:10px;cursor:pointer}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:7px 0;background:#fff;color:#000}
+.lesson{display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:12px;border-radius:12px;margin:7px 0}
+body.light .lesson{background:#f1f5f9}
+.ad-box{background:#fff;color:#000;border-radius:12px;padding:12px;text-align:center;margin:12px 0}
+.hidden{display:none} .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.switch{font-size:22px;cursor:pointer}
+.small{font-size:12px;opacity:.7;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">نور <span>بوك</span> 📚</div>
+<div style="font-size:12px;opacity:.8" id="slogan">كتاب + فيديو + PDF + امتحان + شهادة</div>
+<nav>
+<button class="active" onclick="show('home',this)">الرئيسية</button>
+<button onclick="show('book',this)">الكتاب</button>
+<button onclick="show('lessons',this)">الدروس</button>
+<button onclick="show('exam',this)">الامتحان</button>
+<button onclick="show('cert',this)">شهادتي</button>
+<button onclick="show('login',this)">دخول</button>
+<button onclick="show('settings',this)">⚙️ الإعدادات</button>
+</nav>
+</header>
+<div class="container">
+<div id="noorads" class="ad-box">جاري تحميل إعلان من نور أدس...</div>
+
+<div id="home">
+<div class="card"><h2>كتاب: أساسيات البرمجة</h2><p>من الصفر للاحتراف 🇸🇩</p><p>⭐ 4.9 | 👥 12,340 طالب</p><button class="btn" onclick="show('book',document.querySelectorAll('nav button')[1])">ابدأ القراءة مجاناً</button></div>
+<div class="card"><h3>اسمك للشهادة؟</h3><input id="studentName" placeholder="اكتب اسمك الثلاثي"><button class="btn2" onclick="saveName()">حفظ الاسم ✅</button><p class="small">بالتسجيل أنت توافق على <a href="#" onclick="show('privacy',null);return false">سياسة الخصوصية</a> و <a href="#" onclick="show('terms',null);return false">إخلاء المسؤولية</a></p></div>
+</div>
+
+<div id="book" class="hidden"><div class="card"><h2>الفصل 1: شنو يعني برمجة؟</h2><p>البرمجة هي انك تدي الكمبيوتر أوامر. مثال: print("أهلاً بيك في نور بوك")</p><button class="btn" onclick="show('lessons',document.querySelectorAll('nav button')[2])">شاهد الدرس 🎥</button></div><div class="card"><h2>الفصل 2: المتغيرات</h2><p>المتغير زي صندوق: الاسم = "علي"</p></div></div>
+
+<div id="lessons" class="hidden"><div class="card"><h2>الدروس 🎥</h2>
+<div class="lesson"><span>1. مقدمة البرمجة</span><button class="btn2" onclick="openVideo('مقدمة البرمجة')">شاهد</button></div>
+<div class="lesson"><span>2. المتغيرات</span><button class="btn2" onclick="openVideo('المتغيرات')">شاهد</button></div>
+<div class="lesson"><span>3. الشروط If</span><button class="btn2" onclick="openVideo('الشروط')">شاهد</button></div>
+<div class="lesson"><span>4. الحلقات</span><button class="btn2" onclick="openVideo('الحلقات')">شاهد</button></div>
+<div class="lesson"><span>5. مشروعك الأول</span><button class="btn2" onclick="openVideo('المشروع')">شاهد</button></div>
+<div id="videoBox" class="hidden card" style="background:#000;text-align:center"><h3 id="videoTitle"></h3><p style="font-size:45px">▶️</p><button class="btn2" onclick="alert('جاري تحميل PDF...')">تحميل PDF 📄</button></div></div></div>
+
+<div id="exam" class="hidden"><div class="card"><h2>امتحان 📝</h2>
+<p>1. print بتعمل شنو؟</p><select id="q1"><option value="">اختر...</option><option value="1">بتطبع</option><option value="0">بتمسح</option></select>
+<p>2. المتغير شنو؟</p><select id="q2"><option value="">اختر...</option><option value="1">صندوق لقيمة</option><option value="0">نوع تلفون</option></select>
+<p>3. If لي شنو؟</p><select id="q3"><option value="">اختر...</option><option value="1">للشروط</option><option value="0">للأغاني</option></select>
+<button class="btn" onclick="checkExam()">سلم الامتحان</button><p id="examResult"></p></div></div>
+
+<div id="cert" class="hidden"><div class="card" style="text-align:center;border:3px solid #facc15"><h2>🎓 شهادة إتمام</h2><p>تشهد نور بوك بأن</p><h1 id="certName">اسمك هنا</h1><p>أتم كورس أساسيات البرمجة</p><p>التقدير: <b id="certGrade">-</b></p><button class="btn" onclick="window.print()">طباعة الشهادة 🖨️</button></div></div>
+
+<div id="login" class="hidden"><div class="card"><h2>تسجيل الدخول 🔐</h2><input id="loginPhone" placeholder="رقم التلفون - مثال 0912345678"><input id="loginPass" type="password" placeholder="كلمة السر"><button class="btn" onclick="login()">دخول</button><p class="small">🔒 كلمة السر محفوظة في جهازك فقط، لا نرسلها لأي خادم. لو نسيتها دوس "نسيت؟" حنمسحها وتعمل واحدة جديدة.</p><button class="btn2" onclick="localStorage.clear();alert('تم مسح الحساب، سجل من جديد')">نسيت كلمة السر؟ مسح الحساب</button><p id="loginMsg"></p></div>
+<div class="card"><h3>🛡️ الأمان</h3><p class="small">- لا تشارك كلمة سرك مع أي زول<br>- نور بوك عمرها ما حتطلب منك كلمة سر في الواتساب<br>- سجل خروج من الأجهزة المشتركة<br>- فعّل قفل الشاشة في تلفونك</p></div></div>
+
+<div id="settings" class="hidden">
+<div class="card"><h2>⚙️ الإعدادات</h2>
+<div class="row"><span>🌍 اللغة / Language</span><select id="langSel" style="width:140px" onchange="changeLang(this.value)"><option value="ar">العربية 🇸🇩</option><option value="en">English</option></select></div><br>
+<div class="row"><span>🔔 الإشعارات</span><span class="switch" id="notifSw" onclick="toggleNotif()">🔔</span></div><br>
+<div class="row"><span>🌙 الوضع الليلي / الفاتح</span><span class="switch" onclick="toggleTheme()">🌙</span></div><br>
+<div class="row"><span>🔒 الخصوصية</span><button class="btn2" onclick="show('privacy',null)">عرض</button></div><br>
+<div class="row"><span>📜 إخلاء المسؤولية</span><button class="btn2" onclick="show('terms',null)">عرض</button></div><br>
+<button class="btn" style="background:#ef4444;color:#fff" onclick="logout()">تسجيل خروج</button>
+</div>
+<div class="card"><h3>حذف بياناتي</h3><p class="small">لو داير تمسح كل بياناتك من الجهاز، دوس هنا.</p><button class="btn2" style="background:#ef4444" onclick="if(confirm('متأكد تمسح كل بياناتك؟')){localStorage.clear();location.reload()}">مسح كل بياناتي 🗑️</button></div>
+</div>
+
+<div id="privacy" class="hidden"><div class="card"><h2>🔐 سياسة الخصوصية - نور بوك</h2><p class="small">1. بنجمع اسمك ورقم تلفونك بس عشان الشهادة وتسجيل الدخول.<br>2. ما بنبيع بياناتك لأي جهة.<br>3. بياناتك محفوظة في جهازك (LocalStorage) وما بتترسل إلا للإعلانات من نور أدس.<br>4. ممكن تمسح بياناتك في أي وقت من الإعدادات > مسح كل بياناتي.<br>5. الإعلانات من نور أدس ممكن تجمع بيانات مجهولة لتحسين الإعلان.<br>6. للأطفال تحت 13 سنة، لازم إذن الوالدين.<br>7. للتواصل: noorbook.sd@gmail.com</p><button class="btn2" onclick="show('settings',null)">رجوع للإعدادات</button></div></div>
+
+<div id="terms" class="hidden"><div class="card"><h2>📜 إخلاء المسؤولية</h2><p class="small">1. محتوى نور بوك تعليمي فقط، وليس ضمان للوظيفة أو الدخل.<br>2. الشهادة شهادة إتمام كورس، وليست شهادة جامعية معتمدة.<br>3. الإعلانات المعروضة من نور أدس مسؤولية المعلن، ونور بوك غير مسؤولة عن محتواها.<br>4. الأسعار والعروض ممكن تتغير بدون إشعار.<br>5. باستخدامك للموقع أنت توافق على هذه الشروط.<br>6. السودان - الخرطوم - أم درمان</p><button class="btn2" onclick="show('settings',null)">رجوع للإعدادات</button></div></div>
+
+</div>
+<script>
+let myName=localStorage.getItem('noorbook_name')||''; if(myName){document.getElementById('studentName').value=myName;document.getElementById('certName').innerText=myName;}
+if(localStorage.getItem('noorbook_theme')==='light') document.body.classList.add('light');
+function show(id,btn){document.querySelectorAll('.container > div').forEach(d=>{if(d.id!=='noorads')d.classList.add('hidden')});document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
+function saveName(){let n=document.getElementById('studentName').value.trim();if(!n)return alert('اكتب اسمك');localStorage.setItem('noorbook_name',n);document.getElementById('certName').innerText=n;alert('تم حفظ الاسم ✅');}
+function openVideo(t){document.getElementById('videoBox').classList.remove('hidden');document.getElementById('videoTitle').innerText=t;}
+function checkExam(){let s=(+document.getElementById('q1').value||0)+(+document.getElementById('q2').value||0)+(+document.getElementById('q3').value||0);let per=Math.round(s/3*100);document.getElementById('examResult').innerText='نتيجتك: '+per+'%';document.getElementById('certGrade').innerText=per+'%';if(per>=60){alert('مبروك نجحت! 🎉');show('cert',document.querySelectorAll('nav button')[4]);}else alert('حاول تاني');}
+function login(){let p=document.getElementById('loginPhone').value.trim(),pw=document.getElementById('loginPass').value;if(p.length<10||!pw)return alert('اكتب رقم وكلمة سر');localStorage.setItem('noorbook_user',p);localStorage.setItem('noorbook_pass',pw);document.getElementById('loginMsg').innerText='تم الدخول بنجاح ✅ مرحب بيك '+p;alert('تم الدخول ✅');show('home',document.querySelectorAll('nav button')[0]);}
+function logout(){localStorage.removeItem('noorbook_user');alert('تم تسجيل الخروج');}
+function toggleTheme(){document.body.classList.toggle('light');localStorage.setItem('noorbook_theme',document.body.classList.contains('light')?'light':'dark');}
+function toggleNotif(){let el=document.getElementById('notifSw');let on=el.innerText==='🔔';el.innerText=on?'🔕':'🔔';localStorage.setItem('noorbook_notif',on?'off':'on');alert(on?'تم إيقاف الإشعارات':'تم تشغيل الإشعارات ✅');}
+function changeLang(v){if(v==='en'){document.documentElement.dir='ltr';document.getElementById('slogan').innerText='Book + Video + PDF + Exam + Certificate';alert('Language changed to English');}else{document.documentElement.dir='rtl';document.getElementById('slogan').innerText='كتاب + فيديو + PDF + امتحان + شهادة';alert('تم تغيير اللغة للعربية');}localStorage.setItem('noorbook_lang',v);}
+fetch('https://noorads.vercel.app/api/ads?slug=noorbook').then(r=>r.json()).then(d=>{if(d.ads&&d.ads.length>0){document.getElementById('noorads').innerHTML='<b>📢 إعلان:</b> '+d.ads[0].title+'<br><a href="'+d.ads[0].link+'" target="_blank" style="background:#facc15;padding:8px 16px;display:inline-block;margin-top:8px;border-radius:8px;text-decoration:none;color:#000;font-weight:700">شاهد العرض</a>';}else{document.getElementById('noorads').innerHTML='📚 إعلانك هنا - تواصل مع نور أدس';}}).catch(()=>{document.getElementById('noorads').innerHTML='📚 إعلانك هنا - تواصل مع نور أدس';});
+</script>
+</body>
+</html>
