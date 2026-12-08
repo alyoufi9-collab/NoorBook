@@ -3,159 +3,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://noorads.vercel.app; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
 <title>نور بوك | Noor Book</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#0f172a;color:#fff}
-body.light{background:#f1f5f9;color:#000}
+*{box-sizing:border-box;font-family:sans-serif} body{margin:0;background:#0f172a;color:#fff}
 header{background:#1e293b;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-body.light header{background:#fff}
-.logo{font-size:24px;font-weight:900;color:#facc15;cursor:pointer;user-select:none}.logo span{color:#fff} body.light .logo span{color:#000}
-nav{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-nav button{background:#334155;color:#fff;border:none;padding:7px 12px;border-radius:20px;cursor:pointer;font-size:13px}
-nav button.active{background:#facc15;color:#000;font-weight:700}
-.container{max-width:900px;margin:auto;padding:14px}
-.card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
-body.light .card{background:#fff;box-shadow:0 2px 10px #0001}
-.btn{background:#facc15;color:#000;border:none;padding:12px;width:100%;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px}
-.btn2{background:#22c55e;color:#fff;border:none;padding:9px 13px;border-radius:10px;cursor:pointer}
-.btn-red{background:#ef4444;color:#fff;border:none;padding:9px 13px;border-radius:10px;cursor:pointer}
-.btn-gray{background:#334155;color:#fff;border:none;padding:10px;width:100%;border-radius:10px;cursor:pointer;margin-top:8px}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:7px 0;background:#fff;color:#000}
-.ad-box{background:#fff;color:#000;border-radius:12px;padding:12px;text-align:center;margin:12px 0}
-.hidden{display:none}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.switch{font-size:22px;cursor:pointer}.small{font-size:12px;opacity:.7;line-height:1.7}
-.tabs{display:flex;gap:8px;margin:8px 0}.tabs button{flex:1;padding:11px;border:none;border-radius:10px;cursor:pointer;background:#334155;color:#fff;font-weight:700}.tabs button.active{background:#facc15;color:#000}
-.pass-wrap{position:relative}.pass-wrap button{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px;cursor:pointer}
-.error{color:#ff6b6b;font-size:13px;font-weight:700;display:none;margin:4px 0}.success{color:#22c55e;font-size:13px;font-weight:700;margin:4px 0}
-.link{color:#facc15;cursor:pointer;text-decoration:underline;font-size:13px;font-weight:700}
-.otp-box{display:flex;gap:8px;justify-content:center;direction:ltr;margin:10px 0}.otp-box input{width:45px!important;text-align:center;font-size:20px;font-weight:900;padding:10px 0}.center{text-align:center}
-.secure-badge{background:#22c55e22;border:1px solid #22c55e;padding:8px;border-radius:10px;font-size:12px;text-align:center;margin:8px 0}
+.logo{font-size:24px;font-weight:900;color:#facc15;cursor:pointer} .logo span{color:#fff}
+nav{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap} nav button{background:#334155;color:#fff;border:none;padding:7px 12px;border-radius:20px;cursor:pointer;font-size:13px} nav button.active{background:#facc15;color:#000;font-weight:700}
+.container{max-width:900px;margin:auto;padding:14px} .card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
+.btn{background:#facc15;color:#000;border:none;padding:12px;width:100%;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px} .btn2{background:#22c55e;color:#fff;border:none;padding:9px 13px;border-radius:10px;cursor:pointer} .btn-red{background:#ef4444;color:#fff;border:none;padding:9px 13px;border-radius:10px;cursor:pointer} .btn-gray{background:#334155;color:#fff;border:none;padding:10px;width:100%;border-radius:10px;cursor:pointer;margin-top:8px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:7px 0;background:#fff;color:#000} .hidden{display:none} .small{font-size:12px;opacity:.7;line-height:1.7} .center{text-align:center} .error{color:#ff6b6b;font-size:13px;font-weight:700;display:none} .success{color:#22c55e;font-size:13px;font-weight:700}
+.progress{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin:8px 0} .progress div{height:100%;background:#22c55e;transition:.5s} .quiz-opt{display:block;width:100%;text-align:right;background:#334155;color:#fff;border:2px solid transparent;padding:12px;border-radius:12px;margin:6px 0;cursor:pointer} .quiz-opt.selected{background:#facc15;color:#000;font-weight:700} .badge{background:#facc15;color:#000;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800} .timer{background:#ef4444;color:#fff;padding:8px;border-radius:10px;text-align:center;font-weight:800;font-size:18px} .correct{border:2px solid #22c55e!important} .wrong{border:2px solid #ef4444!important}
 </style>
 </head>
 <body>
-<header id="mainHeader" class="hidden">
-<div class="logo" id="logoBtn">نور <span>بوك</span> 📚</div>
-<div style="font-size:12px;opacity:.8">منصة كورسات - أنت تصنع كورسك</div>
-<nav><button class="active" onclick="show('home',this)">الرئيسية</button><button onclick="show('createCourse',this)">+ كورس جديد</button><button onclick="show('myCourses',this)">كورساتي</button><button onclick="show('myOrders',this)">طلباتي</button><button onclick="show('exam',this)">الامتحان</button><button onclick="show('cert',this)">شهادتي</button><button onclick="show('settings',this)">⚙️ الإعدادات</button></nav>
-</header>
-
+<header id="mainHeader" class="hidden"><div class="logo">نور <span>بوك</span> 📚</div><div style="font-size:12px">⭐ نقاطك: <span id="xpTop">0</span> XP | حقيقي - Supabase</div><nav><button class="active" onclick="show('home',this)">الرئيسية</button><button onclick="show('createCourse',this)">+ كورس جديد</button><button onclick="show('myCourses',this)">كورساتي</button><button onclick="show('myOrders',this)">طلباتي</button><button onclick="show('exam',this)">الامتحان النهائي</button><button onclick="show('cert',this)">شهادتي</button><button onclick="show('settings',this)">⚙️ الإعدادات</button></nav></header>
 <div class="container">
-<!-- ===== 1. الدخول ===== -->
-<div id="loginScreen"><div class="card">
-<div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">منصة مفتوحة - أي زول يعمل كورسو</p></div>
-<div class="secure-badge">🔒 محمي - كلمة السر مشفرة SHA-256<br>🔒 بياناتك في جهازك فقط، لا تُرسل لأي خادم</div>
-<div class="tabs"><button id="tabPhone" class="active" onclick="switchMethod('phone')">📱 رقم الجوال</button><button id="tabEmail" onclick="switchMethod('email')">📧 البريد الإلكتروني</button></div>
-<div id="step1">
+<div id="loginScreen"><div class="card"><div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">تسجيل حقيقي - الكود بيجيك في إيميلك الحقيقي</p><p class="small" style="color:#facc15">⚠️ ما في كود تجربة يظهر في الشاشة</p></div>
 <input id="fullName" placeholder="الاسم الكامل الثلاثي *">
-<p id="nameErr" class="error">اكتب اسمك الثلاثي كامل</p>
-<div id="phoneField"><input id="phoneInput" placeholder="رقم الجوال - 0912345678" inputmode="numeric"></div>
-<div id="emailField" class="hidden"><input id="emailInput" placeholder="البريد الإلكتروني - name@gmail.com"></div>
-<p id="contactErr" class="error"></p>
-<div class="pass-wrap"><input id="passwordInput" type="password" placeholder="كلمة السر - 6 حروف على الأقل، حرف + رقم"><button type="button" onclick="togglePass('passwordInput',this)">👁️</button></div>
-<p id="passErr" class="error">كلمة السر لازم 6 حروف على الأقل، وفيها حرف ورقم</p>
-<label style="font-size:13px"><input type="checkbox" id="agreeBox" style="width:auto"> أوافق على <span class="link" onclick="showStatic('privacy')">سياسة الخصوصية</span></label><br>
-<label style="font-size:13px"><input type="checkbox" id="rememberMe" checked style="width:auto"> تذكرني</label>
-<button class="btn" onclick="sendCode()">إرسال كود التحقق 📩</button>
-<p class="center"><span class="link" onclick="showForgot()">نسيت كلمة السر؟ 🔑</span></p>
-</div>
-<div id="step2" class="hidden">
-<h3 class="center">أدخل كود التحقق</h3><p class="center small" id="sentToText"></p><p class="center success" id="demoCodeText" style="background:#22c55e22;padding:8px;border-radius:10px"></p>
-<div class="otp-box"><input maxlength="1" class="otp" oninput="moveOtp(this,0)"><input maxlength="1" class="otp" oninput="moveOtp(this,1)"><input maxlength="1" class="otp" oninput="moveOtp(this,2)"><input maxlength="1" class="otp" oninput="moveOtp(this,3)"><input maxlength="1" class="otp" oninput="moveOtp(this,4)"><input maxlength="1" class="otp" oninput="moveOtp(this,5)"></div>
-<p id="otpErr" class="error" style="text-align:center">الكود غلط، حاول تاني</p>
-<button class="btn" onclick="verifyCode()">تأكيد الدخول ✅</button><button class="btn-gray" id="resendBtn" onclick="resendCode()">إعادة إرسال الكود</button><p class="center small" id="timerText"></p>
-<p class="center"><span class="link" onclick="editContact()">✏️ تصحيح الرقم / الإيميل</span></p></div>
-<div id="forgotBox" class="hidden"><h3 class="center">استعادة كلمة السر 🔑</h3><input id="forgotContact" placeholder="رقم الجوال أو الإيميل"><p id="forgotErr" class="error"></p><button class="btn" onclick="sendForgotCode()">إرسال كود الاستعادة</button><p class="center success" id="forgotCodeShow" style="display:none"></p><div id="newPassBox" class="hidden"><div class="pass-wrap"><input id="newPass1" type="password" placeholder="كلمة السر الجديدة"><button type="button" onclick="togglePass('newPass1',this)">👁️</button></div><div class="pass-wrap"><input id="newPass2" type="password" placeholder="أعد كتابة كلمة السر الجديدة"><button type="button" onclick="togglePass('newPass2',this)">👁️</button></div><p id="newPassErr" class="error"></p><button class="btn" onclick="resetPassword()">حفظ كلمة السر الجديدة ✅</button></div><p class="center"><span class="link" onclick="backToLogin()">⬅ رجوع للدخول</span></p></div>
+<input id="phoneInput" placeholder="رقم الجوال - مثال 0912345678" inputmode="numeric">
+<input id="emailInput" placeholder="البريد الإلكتروني - name@gmail.com">
+<input id="passwordInput" type="password" placeholder="كلمة السر - 6 حروف على الأقل، حرف + رقم">
+<p id="authErr" class="error"></p>
+<button class="btn" onclick="realSignup()">إنشاء حساب حقيقي ✅</button>
+<button class="btn-gray" onclick="realLogin()">عندي حساب - دخول</button>
+<hr>
+<h3 class="center">دخول بالكود - OTP حقيقي</h3>
+<p class="small center">اكتب إيميلك، حيرسل ليك كود 6 أرقام في Gmail</p>
+<input id="otpEmail" placeholder="إيميلك لإرسال الكود">
+<button class="btn-gray" onclick="sendRealOtp()">إرسال كود حقيقي لإيميلي 📩</button>
+<input id="otpCode" placeholder="اكتب الكود الجاك في الإيميل - 6 أرقام" inputmode="numeric">
+<button class="btn" onclick="verifyRealOtp()">تأكيد الكود والدخول ✅</button>
+<p class="small center">لو ما لقيت الكود، شوف Spam / Junk في Gmail</p>
 </div></div>
 
-<!-- ===== 2. التطبيق ===== -->
 <div id="appContent" class="hidden">
-<div id="noorads" class="ad-box">جاري تحميل إعلان من نور أدس...</div>
-<div id="home"><div class="card"><h2>أهلاً بيك يا <span id="welcomeName"></span> 👋</h2><p>اكتشف كورسات الناس، أو اعمل كورسك انت</p><button class="btn" onclick="show('createCourse',null)">+ اعمل كورس جديد</button></div><div class="card"><h3>🔍 ابحث في الكورسات</h3><input id="searchCourse" placeholder="اكتب اسم كورس..." oninput="renderCourses()"><select id="filterCat" onchange="renderCourses()"><option value="">كل المجالات</option><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select></div><div id="coursesList"></div></div>
-<div id="createCourse" class="hidden"><div class="card"><h2>اعمل كورسك 📚</h2><input id="newCourseTitle" placeholder="اسم الكورس *"><textarea id="newCourseDesc" placeholder="وصف الكورس - شنو حيتعلم الطالب؟"></textarea><select id="newCourseCat"><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select><select id="newCoursePriceType"><option value="مجاني">مجاني</option><option value="مدفوع">مدفوع</option></select><input id="newCoursePrice" type="number" placeholder="السعر بالجنيه - لو مدفوع، مثال: 5000"><input id="newCourseLesson" placeholder="درس 1: عنوان الدرس"><button class="btn" onclick="createCourseSecure()">إرسال للأدمن للمراجعة ⏳</button><p class="small">⚠️ الكورس ما بيظهر للناس إلا بعد موافقة الأدمن. ممنوع المحتوى المسروق أو المخادع.</p></div></div>
-<div id="myCourses" class="hidden"><div class="card"><h2>كورساتي 📖</h2><div id="myCoursesList"></div><h3>كورساتي المعلقة عند الأدمن ⏳</h3><div id="myPendingList"></div></div></div>
-<div id="myOrders" class="hidden"><div class="card"><h2>طلباتي 🛒</h2><div id="myOrdersList"></div></div></div>
-<div id="lessons" class="hidden"><div class="card"><h2 id="currentCourseTitle">الكورس</h2><div id="currentCourseBody"></div><div id="currentCourseBuy"></div><button class="btn" onclick="show('exam',null)">دخول الامتحان 📝</button></div></div>
-<div id="exam" class="hidden"><div class="card"><h2>امتحان 📝</h2><p>1. هل استفدت من الكورس؟</p><select id="q1"><option value="">اختر...</option><option value="1">نعم</option><option value="0">لا</option></select><button class="btn" onclick="checkExam()">سلم الامتحان</button><p id="examResult"></p></div></div>
-<div id="cert" class="hidden"><div class="card" style="text-align:center;border:3px solid #facc15"><h2>🎓 شهادة إتمام</h2><p>تشهد نور بوك بأن</p><h1 id="certName">اسمك هنا</h1><p>أتم كورس من منصة نور بوك</p><p>التقدير: <b id="certGrade">-</b></p><button class="btn" onclick="window.print()">طباعة الشهادة 🖨️</button></div></div>
-<div id="settings" class="hidden"><div class="card"><h2>⚙️ الإعدادات</h2><p>الاسم: <b id="settingsName"></b></p><p>الحساب: <b id="settingsContact"></b></p><p class="small">🔒 كلمة سرك مشفرة ولا يمكن استرجاعها كنص.</p><div class="row"><span>🌙 الوضع الليلي / الفاتح</span><span class="switch" onclick="toggleTheme()">🌙</span></div><br><div class="row"><span>🔒 الخصوصية</span><button class="btn2" onclick="show('privacy',null)">عرض</button></div><br><div class="row"><span>📜 إخلاء المسؤولية</span><button class="btn2" onclick="show('terms',null)">عرض</button></div><br><button class="btn" style="background:#ef4444;color:#fff" onclick="logout()">تسجيل خروج</button></div><div class="card"><h3>حذف بياناتي</h3><p class="small">لو داير تمسح كل بياناتك من الجهاز، دوس هنا.</p><button class="btn2" style="background:#ef4444" onclick="if(confirm('متأكد تمسح كل بياناتك؟')){localStorage.clear();location.reload()}">مسح كل بياناتي 🗑️</button></div></div>
-<div id="privacy" class="hidden"><div class="card"><h2>🔐 سياسة الخصوصية</h2><p class="small">1. بنجمع اسمك ورقمك/إيميلك بس للدخول والشهادة.<br>2. كلمة السر مشفرة SHA-256 ولا تُحفظ كنص.<br>3. بياناتك في جهازك فقط، لا تُرسل لخادم إلا إعلانات نور أدس (HTTPS).<br>4. لا نبيع بياناتك. لا نتتبعك.<br>5. ممكن تمسح بياناتك من الإعدادات.<br>6. الكورسات من صنع المستخدمين ومسؤولية أصحابها.<br>7. للتواصل: noorbook.sd@gmail.com</p><button class="btn2" onclick="show('settings',null)">رجوع</button></div></div>
-<div id="terms" class="hidden"><div class="card"><h2>📜 إخلاء المسؤولية</h2><p class="small">1. المحتوى تعليمي فقط.<br>2. الشهادة شهادة إتمام، ليست جامعية معتمدة.<br>3. الكورسات من صنع المستخدمين.<br>4. الإعلانات مسؤولية المعلن.<br>5. السودان - الخرطوم - أم درمان</p><button class="btn2" onclick="show('settings',null)">رجوع</button></div></div>
+<div id="home"><div class="card"><h2>أهلاً بيك يا <span id="welcomeName"></span> 👋</h2><p>⭐ نقاطك: <b id="xpHome">0</b> XP | حسابك: <b id="userEmailShow"></b></p><button class="btn" onclick="show('createCourse',null)">+ اعمل كورس جديد</button></div><div class="card"><h3>🔍 ابحث في الكورسات</h3><input id="searchCourse" placeholder="اكتب اسم كورس..." oninput="renderCourses()"><select id="filterCat" onchange="renderCourses()"><option value="">كل المجالات</option><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select></div><div id="coursesList"></div></div>
+<div id="createCourse" class="hidden"><div class="card"><h2>اعمل كورسك 📚 - حقيقي</h2><input id="newCourseTitle" placeholder="اسم الكورس *"><textarea id="newCourseDesc" placeholder="وصف الكورس"></textarea><select id="newCourseCat"><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select><select id="newCoursePriceType"><option value="مجاني">مجاني</option><option value="مدفوع">مدفوع</option></select><input id="newCoursePrice" type="number" placeholder="السعر بالجنيه"><input id="newCourseLesson" placeholder="درس 1"><input id="newCourseLesson2" placeholder="درس 2"><input id="newCourseLesson3" placeholder="درس 3"><button class="btn" onclick="createCourseReal()">إرسال للأدمن للمراجعة ⏳</button><p class="small">الكورس حيتسجل في قاعدة البيانات الحقيقية، وما بيظهر إلا بعد موافقة الأدمن.</p></div></div>
+<div id="myCourses" class="hidden"><div class="card"><h2>كورساتي 📖</h2><div id="myCoursesList"></div></div></div>
+<div id="myOrders" class="hidden"><div class="card"><h2>طلباتي 🛒 - حقيقية</h2><div id="myOrdersList"></div></div></div>
+<div id="lessons" class="hidden"><div class="card"><h2 id="currentCourseTitle">الكورس</h2><div id="currentCourseBody"></div><div id="progressBox"></div><div id="lessonsList"></div><div id="currentCourseBuy"></div></div></div>
+<div id="lessonQuiz" class="hidden"><div class="card"><h2>📝 اختبار الدرس - 3 أسئلة حقيقية</h2><p class="small">لازم 2/3 عشان تفتح البعدو. النتيجة بتتسجل في قاعدة البيانات.</p><div id="lessonQuizBox"></div><button class="btn" onclick="submitLessonQuizReal()">سلم اختبار الدرس ✅</button><p id="lessonQuizResult"></p></div></div>
+<div id="exam" class="hidden"><div class="card"><h2>🎯 الامتحان النهائي - 25 سؤال حقيقي</h2><p class="small">السؤال = 4% | النجاح 60% | 30 دقيقة | النتيجة بتتسجل حقيقي</p><div id="finalTimer" class="timer hidden">30:00</div><div id="examIntro"><p>لازم تنجز 3 دروس أولاً.</p><button class="btn" onclick="startFinalExamReal()">ابدأ الامتحان النهائي 🚀</button></div><div id="finalExamBox" class="hidden"></div><button class="btn hidden" id="submitFinalBtn" onclick="submitFinalExamReal()">سلم الامتحان ✅</button><div id="examResult"></div><div id="reviewBox"></div></div></div>
+<div id="cert" class="hidden"><div class="card" style="text-align:center;border:3px solid #facc15"><h2>🎓 شهادة إتمام - حقيقية</h2><p>تشهد نور بوك بأن</p><h1 id="certName">-</h1><p>أتم كورس</p><p>الكورس: <b id="certCourse">-</b></p><p>النسبة: <b id="certGrade">-</b></p><p>التقدير: <b id="certLevel">-</b></p><p class="small">رقم الشهادة الحقيقي: <span id="certId">-</span></p><button class="btn" onclick="window.print()">طباعة / PDF 🖨️</button></div><div id="myCertsList"></div></div>
+<div id="settings" class="hidden"><div class="card"><h2>⚙️ الإعدادات</h2><p>الاسم: <b id="settingsName"></b></p><p>الإيميل: <b id="settingsContact"></b></p><p>⭐ نقاطك: <b id="xpSettings">0</b> XP</p><button class="btn" style="background:#ef4444;color:#fff" onclick="realLogout()">تسجيل خروج</button></div></div>
 </div>
-
-<!-- ===== 3. الأدمن المخفي ===== -->
-<div id="adminLogin" class="hidden"><div class="card" style="border:2px solid #ef4444"><h2 class="center">🔐 دخول الأدمن فقط</h2><p class="center small">صفحة مخفية - لا تظهر للمستخدمين</p><input id="adminUser" placeholder="اسم الأدمن السري"><div class="pass-wrap"><input id="adminPass" type="password" placeholder="كلمة سر الأدمن"><button type="button" onclick="togglePass('adminPass',this)">👁️</button></div><p id="adminErr" class="error">بيانات الأدمن غلط</p><button class="btn" style="background:#ef4444;color:#fff" onclick="adminLogin()">دخول الأدمن</button><button class="btn-gray" onclick="closeAdmin()">إغلاق</button></div></div>
-<div id="adminPanel" class="hidden"><div class="card" style="border:2px solid #facc15"><h2>👑 لوحة الأدمن</h2><h3>💰 إعدادات الدفع - بنكك</h3><input id="bankakNumber" placeholder="رقم حساب بنكك"><input id="bankakName" placeholder="اسم صاحب الحساب"><button class="btn2" onclick="saveBankak()">حفظ بنكك ✅</button><p class="small" id="bankakSaved"></p><hr><h3>🛒 طلبات الشراء</h3><div id="adminOrders"></div><hr><h3>📚 كورسات بانتظار موافقتك</h3><div id="adminPendingCourses"></div><hr><h3>🚩 إبلاغات</h3><div id="adminReports"></div><hr><button class="btn" style="background:#ef4444;color:#fff" onclick="adminLogout()">خروج آمن 🔒</button></div></div>
-
-<!-- نافذة الشراء -->
-<div id="buyModal" class="hidden"><div class="card"><h2>شراء الكورس 💰</h2><p id="buyInfo"></p><p class="small" id="bankakInfo"></p><input id="receiptText" placeholder="رقم العملية / الإشعار - مثال: 123456"><p class="small">حول المبلغ لبنكك الفوق، بعدين اكتب رقم العملية ودوس تأكيد.</p><button class="btn" onclick="submitOrder()">تأكيد الطلب ✅</button><button class="btn-gray" onclick="closeBuy()">إلغاء</button></div></div>
+<div id="buyModal" class="hidden"><div class="card"><h2>شراء الكورس 💰 - حقيقي</h2><p id="buyInfo"></p><p class="small">حوّل بنكك، بعدين ارفع صورة الإشعار الحقيقية - الأدمن حيشوف الصورة ويتأكد</p><input type="file" id="receiptFile" accept="image/*"><button class="btn" onclick="submitOrderReal()">تأكيد الطلب بصورة الإشعار ✅</button><button class="btn-gray" onclick="document.getElementById('buyModal').classList.add('hidden')">إلغاء</button></div></div>
 </div>
 
 <script>
-// ===== أمان وتشفير =====
-async function hashPass(pass){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pass+'noorbook-salt-2026'));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');}
+// ===== ضع بياناتك هنا - انت براك الصقهم =====
+const SUPABASE_URL = "حط رابط مشروعك هنا";
+const SUPABASE_ANON_KEY = "حط المفتاح الـ publishable بتاعك هنا";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-function fixPhone(p){p=(p||'').trim().replace(/\s/g,'');if(p.startsWith('+249'))p='0'+p.slice(4);else if(p.startsWith('249')&&p.length>=12)p='0'+p.slice(3);return p;}
-function isValidEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
-function genCode(){return Math.floor(100000+Math.random()*900000).toString();}
-let method='phone',currentCode='',timerInt=null,seconds=60,pendingUser=null,currentBuyId=null;
-function switchMethod(m){method=m;document.getElementById('tabPhone').classList.toggle('active',m==='phone');document.getElementById('tabEmail').classList.toggle('active',m==='email');document.getElementById('phoneField').classList.toggle('hidden',m!=='phone');document.getElementById('emailField').classList.toggle('hidden',m!=='email');}
-function togglePass(id,btn){let e=document.getElementById(id);e.type=e.type==='password'?'text':'password';btn.textContent=e.type==='password'?'👁️':'🙈';}
-function startTimer(){seconds=60;let b=document.getElementById('resendBtn');let t=document.getElementById('timerText');clearInterval(timerInt);b.disabled=true;b.style.opacity=.5;timerInt=setInterval(()=>{seconds--;t.textContent='تقدر ترسل تاني بعد '+seconds+' ثانية';if(seconds<=0){clearInterval(timerInt);b.disabled=false;b.style.opacity=1;t.textContent='';}},1000);}
-async function sendCode(){let name=document.getElementById('fullName').value.trim();let phone=fixPhone(document.getElementById('phoneInput').value||'');let email=(document.getElementById('emailInput').value||'').trim().toLowerCase();let pass=document.getElementById('passwordInput').value;if(!document.getElementById('agreeBox').checked)return alert('لازم توافق على سياسة الخصوصية أولاً');let ok=true;if(name.split(' ').filter(Boolean).length<2){document.getElementById('nameErr').style.display='block';ok=false;}else document.getElementById('nameErr').style.display='none';let contact=method==='phone'?phone:email;if(method==='phone'){if(!/^09\d{8}$/.test(phone)){document.getElementById('contactErr').textContent='رقم غلط! اكتب 09xxxxxxxx';document.getElementById('contactErr').style.display='block';ok=false;}else document.getElementById('contactErr').style.display='none';}else{if(!isValidEmail(email)){document.getElementById('contactErr').textContent='إيميل غلط! لازم @ و .com';document.getElementById('contactErr').style.display='block';ok=false;}else document.getElementById('contactErr').style.display='none';}if(pass.length<6||!/[A-Za-z]/.test(pass)||!/[0-9]/.test(pass)){document.getElementById('passErr').style.display='block';ok=false;}else document.getElementById('passErr').style.display='none';if(!ok)return;let passHash=await hashPass(pass);currentCode=genCode();pendingUser={name,contact,passHash,method,remember:document.getElementById('rememberMe').checked};document.getElementById('step1').classList.add('hidden');document.getElementById('step2').classList.remove('hidden');document.getElementById('sentToText').textContent='رسلنا كود لـ '+contact;document.getElementById('demoCodeText').textContent='🔑 كودك للتجربة: '+currentCode;document.querySelectorAll('.otp').forEach(i=>i.value='');document.querySelector('.otp').focus();startTimer();}
-function moveOtp(el,idx){if(el.value&&idx<5)document.querySelectorAll('.otp')[idx+1].focus();}
-function verifyCode(){let code=[...document.querySelectorAll('.otp')].map(i=>i.value).join('');if(code!==currentCode){document.getElementById('otpErr').style.display='block';return;}document.getElementById('otpErr').style.display='none';let u=pendingUser;localStorage.setItem('noor_user',JSON.stringify(u));localStorage.setItem('noorbook_name',u.name);if(u.remember)localStorage.setItem('noor_logged','1');else sessionStorage.setItem('noor_logged','1');enterApp(u);}
-function resendCode(){currentCode=genCode();document.getElementById('demoCodeText').textContent='🔑 كودك الجديد: '+currentCode;startTimer();}
-function editContact(){document.getElementById('step2').classList.add('hidden');document.getElementById('step1').classList.remove('hidden');}
-function showForgot(){document.getElementById('step1').classList.add('hidden');document.getElementById('step2').classList.add('hidden');document.getElementById('forgotBox').classList.remove('hidden');}
-function backToLogin(){document.getElementById('forgotBox').classList.add('hidden');document.getElementById('step1').classList.remove('hidden');}
-function sendForgotCode(){let c=document.getElementById('forgotContact').value.trim();let isPhone=/^09\d{8}$/.test(fixPhone(c));let isMail=isValidEmail(c);if(!isPhone&&!isMail){document.getElementById('forgotErr').textContent='اكتب رقم صحيح أو إيميل صحيح';document.getElementById('forgotErr').style.display='block';return;}document.getElementById('forgotErr').style.display='none';currentCode=genCode();let el=document.getElementById('forgotCodeShow');el.textContent='🔑 كود الاستعادة للتجربة: '+currentCode;el.style.display='block';document.getElementById('newPassBox').classList.remove('hidden');}
-async function resetPassword(){let p1=document.getElementById('newPass1').value,p2=document.getElementById('newPass2').value;if(p1.length<6||p1!==p2){document.getElementById('newPassErr').textContent=p1!==p2?'كلمتين السر ما متطابقات':'كلمة السر لازم 6 حروف وفيها حرف ورقم';document.getElementById('newPassErr').style.display='block';return;}let h=await hashPass(p1);let u=JSON.parse(localStorage.getItem('noor_user')||'{}');u.passHash=h;localStorage.setItem('noor_user',JSON.stringify(u));alert('تم تغيير كلمة السر المشفرة ✅');backToLogin();}
-function enterApp(u){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('mainHeader').classList.remove('hidden');document.getElementById('appContent').classList.remove('hidden');document.getElementById('welcomeName').textContent=u.name;document.getElementById('certName').innerText=u.name;document.getElementById('settingsName').textContent=u.name;document.getElementById('settingsContact').textContent=u.contact;show('home',document.querySelectorAll('nav button')[0]);renderCourses();renderMyCourses();renderMyOrders();}
-function logout(){localStorage.removeItem('noor_logged');sessionStorage.removeItem('noor_logged');alert('تم تسجيل الخروج');location.reload();}
+let currentUser=null, currentCourse=null, currentLessonIdx=0, lessonQuizData=[], finalExamData=[], finalTimerInt=null, finalSeconds=1800, currentBuyId=null;
 function show(id,btn){document.querySelectorAll('#appContent > div').forEach(d=>d.classList.add('hidden'));let t=document.getElementById(id);if(t)t.classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
-function showStatic(id){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('mainHeader').classList.remove('hidden');document.getElementById('appContent').classList.remove('hidden');show(id,null);}
-// ===== كورسات المستخدمين =====
-let allCourses=JSON.parse(localStorage.getItem('noor_courses')||'[]');
-function createCourseSecure(){let t=document.getElementById('newCourseTitle').value.trim();if(!t)return alert('اكتب اسم الكورس');let banned=['احتيال','نصب','قمار','مخدرات','هكر','اختراق'];let low=t.toLowerCase()+' '+(document.getElementById('newCourseDesc').value||'').toLowerCase();if(banned.some(w=>low.includes(w)))return alert('المحتوى ده مخالف لسياسات Google Play');let user=JSON.parse(localStorage.getItem('noor_user')||'{}');let pending=JSON.parse(localStorage.getItem('noor_pending')||'[]');pending.unshift({id:Date.now(),title:t,desc:document.getElementById('newCourseDesc').value,cat:document.getElementById('newCourseCat').value,priceType:document.getElementById('newCoursePriceType').value,price:document.getElementById('newCoursePrice').value||'0',lesson:document.getElementById('newCourseLesson').value,author:user.name||'مستخدم'});localStorage.setItem('noor_pending',JSON.stringify(pending));alert('تم إرسال كورسك للأدمن للمراجعة ⏳');show('home',null);renderMyCourses();}
-function renderCourses(){let q=(document.getElementById('searchCourse')?.value||'').toLowerCase();let cat=document.getElementById('filterCat')?.value||'';let list=document.getElementById('coursesList');if(!list)return;let filtered=allCourses.filter(c=>(!cat||c.cat===cat)&&c.title.toLowerCase().includes(q));if(filtered.length===0){list.innerHTML='<div class="card center"><h3>لسه ما في كورسات هنا</h3><p class="small">كن أول زول يعمل كورس 🎉</p><button class="btn" onclick="show(\'createCourse\',null)">+ اعمل كورس جديد</button></div>';return;}list.innerHTML=filtered.map(c=>`<div class="card"><h3>${escapeHtml(c.title)}</h3><p class="small">${escapeHtml(c.desc||'')}</p><p class="small">📂 ${escapeHtml(c.cat)} | 💰 ${c.priceType==='مدفوع' ? escapeHtml(c.price)+' جنيه' : 'مجاني'} | 👤 ${escapeHtml(c.author)}</p><button class="btn" onclick="openCourse(${c.id})">${c.priceType==='مدفوع' ? 'اشتري / ادخل' : 'ادخل الكورس مجاناً'}</button><button class="btn-gray" onclick="reportCourse(${c.id})">🚩 إبلاغ</button></div>`).join('');}
-function renderMyCourses(){let user=JSON.parse(localStorage.getItem('noor_user')||'{}');let mine=allCourses.filter(c=>c.author===user.name);let el=document.getElementById('myCoursesList');if(el){if(mine.length===0)el.innerHTML='<p class="small">لسه ما عندك كورسات منشورة.</p>';else el.innerHTML=mine.map(c=>`<div class="card"><h3>${escapeHtml(c.title)}</h3><button class="btn-red" onclick="deleteCourse(${c.id})">حذف 🗑️</button></div>`).join('');}let pend=JSON.parse(localStorage.getItem('noor_pending')||'[]').filter(c=>c.author===user.name);let pe=document.getElementById('myPendingList');if(pe){if(pend.length===0)pe.innerHTML='<p class="small">ما في كورسات معلقة.</p>';else pe.innerHTML=pend.map(c=>`<div class="card"><h3>${escapeHtml(c.title)}</h3><p class="small">⏳ بانتظار موافقة الأدمن</p></div>`).join('');}}
-function openCourse(id){let c=allCourses.find(x=>x.id===id);if(!c)return;document.getElementById('currentCourseTitle').textContent=c.title;document.getElementById('currentCourseBody').innerHTML='<p>'+escapeHtml(c.desc||'')+'</p><p class="small">الدرس: '+escapeHtml(c.lesson||'-')+'</p><p class="small">بواسطة: '+escapeHtml(c.author)+' | السعر: '+(c.priceType==='مدفوع'?escapeHtml(c.price)+' جنيه':'مجاني')+'</p>';let buy=document.getElementById('currentCourseBuy');if(c.priceType==='مدفوع'){buy.innerHTML='<button class="btn" onclick="openBuy('+c.id+')">اشتري الكورس 💰 - '+escapeHtml(c.price)+' جنيه</button>';}else{buy.innerHTML='<p class="success">✅ كورس مجاني - تقدر تبدأ طوالي</p>';}show('lessons',null);}
-function deleteCourse(id){if(!confirm('متأكد تمسح كورسك؟'))return;allCourses=allCourses.filter(c=>c.id!==id);localStorage.setItem('noor_courses',JSON.stringify(allCourses));renderCourses();renderMyCourses();}
-function reportCourse(id){let reports=JSON.parse(localStorage.getItem('noor_reports')||'[]');reports.unshift({courseId:id,by:JSON.parse(localStorage.getItem('noor_user')||'{}').name||'مستخدم',time:new Date().toLocaleString()});localStorage.setItem('noor_reports',JSON.stringify(reports));alert('شكراً، تم استلام بلاغك. حنراجع الكورس.');}
-// ===== الدفع =====
-function openBuy(id){currentBuyId=id;let c=allCourses.find(x=>x.id===id);let b=JSON.parse(localStorage.getItem('admin_bankak')||'{}');document.getElementById('buyInfo').textContent='الكورس: '+c.title+' - السعر: '+c.price+' جنيه';document.getElementById('bankakInfo').textContent=b.num ? 'حوّل لـ بنكك: '+b.num+' - باسم: '+(b.name||'') : 'الأدمن لسه ما سجّل رقم بنكك - تواصل معاه';document.getElementById('buyModal').classList.remove('hidden');window.scrollTo(0,0);}
-function closeBuy(){document.getElementById('buyModal').classList.add('hidden');}
-function submitOrder(){let c=allCourses.find(x=>x.id===currentBuyId);let user=JSON.parse(localStorage.getItem('noor_user')||'{}');let receipt=document.getElementById('receiptText').value.trim();if(!receipt)return alert('اكتب رقم العملية / الإشعار');let orders=JSON.parse(localStorage.getItem('noor_orders')||'[]');orders.unshift({course:c.title,courseId:c.id,buyer:user.name||'',contact:user.contact||'',amount:c.price,receipt,status:'pending',time:new Date().toLocaleString()});localStorage.setItem('noor_orders',JSON.stringify(orders));alert('تم إرسال طلبك للأدمن ⏳ - حيراجع الإشعار ويقبل أو يرفض');closeBuy();renderMyOrders();}
-function renderMyOrders(){let user=JSON.parse(localStorage.getItem('noor_user')||'{}');let orders=JSON.parse(localStorage.getItem('noor_orders')||'[]').filter(o=>o.buyer===user.name);let el=document.getElementById('myOrdersList');if(!el)return;if(orders.length===0){el.innerHTML='<p class="small">ما عندك طلبات شراء.</p>';return;}el.innerHTML=orders.map(o=>`<div class="card"><h3>${escapeHtml(o.course)}</h3><p class="small">المبلغ: ${escapeHtml(o.amount)} - الإشعار: ${escapeHtml(o.receipt)}</p><p>${o.status==='pending'?'⏳ بانتظار الأدمن':o.status==='approved'?'✅ تم القبول - الكورس فتح ليك': '❌ تم الرفض - السبب: '+(o.reason||'راجع الأدمن')}</p></div>`).join('');}
-// ===== الأدمن المخفي =====
-let logoClicks=0,logoTimer=null;
-document.getElementById('logoBtn')?.addEventListener('click',()=>{logoClicks++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoClicks=0,2000);if(logoClicks>=5){logoClicks=0;openAdminLogin();}});
-if(window.location.search.includes('admin=')){setTimeout(openAdminLogin,500);}
-function openAdminLogin(){let locked=parseInt(localStorage.getItem('admin_locked')||'0');if(Date.now()<locked){alert('الأدمن مقفول مؤقتاً بسبب محاولات خاطئة. حاول بعد 5 دقائق.');return;}document.getElementById('loginScreen').classList.add('hidden');document.getElementById('mainHeader').classList.add('hidden');document.getElementById('appContent').classList.add('hidden');document.getElementById('adminLogin').classList.remove('hidden');}
-function closeAdmin(){document.getElementById('adminLogin').classList.add('hidden');location.reload();}
-async function adminLogin(){
-  // ⚠️ غير ديل لبياناتك السرية - ما توريهم لأي زول
-  const ADMIN_USER='070167';
-  const ADMIN_PASS_HASH=await hashPass('070167');
-  let u=document.getElementById('adminUser').value.trim();let p=document.getElementById('adminPass').value;let h=await hashPass(p);
-  if(u===ADMIN_USER&&h===ADMIN_PASS_HASH){localStorage.setItem('admin_attempts','0');let code=genCode();let enter=prompt('🔐 كود التأكيد للأدمن (للتجربة): '+code+'\nاكتب الكود:');if(enter!==code)return alert('كود غلط');sessionStorage.setItem('isAdmin','1');document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');loadAdminData();setTimeout(()=>{if(sessionStorage.getItem('isAdmin')){alert('انتهت جلسة الأدمن للأمان');adminLogout();}},10*60*1000);}
-  else{let att=parseInt(localStorage.getItem('admin_attempts')||'0')+1;localStorage.setItem('admin_attempts',att);if(att>=3){localStorage.setItem('admin_locked',Date.now()+5*60*1000);alert('3 محاولات غلط - تم قفل الأدمن 5 دقائق');}else{document.getElementById('adminErr').style.display='block';document.getElementById('adminErr').textContent='بيانات غلط - باقي ليك '+(3-att)+' محاولات';}}
+function showErr(msg){let e=document.getElementById('authErr');e.textContent=msg;e.style.display='block';}
+async function realSignup(){
+  let name=document.getElementById('fullName').value.trim();
+  let phone=document.getElementById('phoneInput').value.trim();
+  let email=document.getElementById('emailInput').value.trim().toLowerCase();
+  let pass=document.getElementById('passwordInput').value;
+  if(name.split(' ').filter(Boolean).length<2) return showErr('اكتب اسمك الثلاثي كامل');
+  if(!/^09\d{8}$/.test(phone)) return showErr('رقم غلط! اكتب 09xxxxxxxx');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('إيميل غلط');
+  if(pass.length<6||!/[A-Za-z]/.test(pass)||!/[0-9]/.test(pass)) return showErr('كلمة السر لازم 6 حروف وفيها حرف ورقم');
+  let {data,error}=await supabaseClient.auth.signUp({email,password:pass,options:{data:{full_name:name,[STRIPPED]
+  if(error) return showErr('خطأ: '+error.message);
+  alert('✅ اتعمل حسابك الحقيقي! افتح إيميلك وأكد الحساب، بعدين اعمل دخول.');
 }
-function adminLogout(){sessionStorage.removeItem('isAdmin');location.reload();}
-function saveBankak(){let num=document.getElementById('bankakNumber').value.trim();let name=document.getElementById('bankakName').value.trim();if(!num)return alert('اكتب رقم بنكك');localStorage.setItem('admin_bankak',JSON.stringify({num,name}));document.getElementById('bankakSaved').textContent='✅ تم حفظ بنكك: '+num+' - '+name;}
-function loadAdminData(){let b=JSON.parse(localStorage.getItem('admin_bankak')||'{}');if(b.num){document.getElementById('bankakNumber').value=b.num;document.getElementById('bankakName').value=b.name||'';document.getElementById('bankakSaved').textContent='الحالي: '+b.num+' - '+(b.name||'');}let orders=JSON.parse(localStorage.getItem('noor_orders')||'[]');let oEl=document.getElementById('adminOrders');if(orders.length===0)oEl.innerHTML='<p class="small">ما في طلبات.</p>';else oEl.innerHTML=orders.map((o,i)=>`<div class="card"><p><b>${escapeHtml(o.course)}</b> - ${escapeHtml(o.buyer)} - ${escapeHtml(o.amount)} جنيه</p><p class="small">إشعار: ${escapeHtml(o.receipt)} | الحالة: ${o.status}</p><button class="btn2" onclick="approveOrder(${i})">قبول ✅</button> <button class="btn-red" onclick="rejectOrder(${i})">رفض ❌</button></div>`).join('');let pending=JSON.parse(localStorage.getItem('noor_pending')||'[]');let pEl=document.getElementById('adminPendingCourses');if(pending.length===0)pEl.innerHTML='<p class="small">ما في كورسات معلقة.</p>';else pEl.innerHTML=pending.map((c,i)=>`<div class="card"><h3>${escapeHtml(c.title)}</h3><p class="small">${escapeHtml(c.desc||'')} - ${escapeHtml(c.author)}</p><button class="btn2" onclick="approveCourse(${i})">قبول ونشر ✅</button> <button class="btn-red" onclick="rejectCourse(${i})">رفض ❌</button></div>`).join('');let reps=JSON.parse(localStorage.getItem('noor_reports')||'[]');let rEl=document.getElementById('adminReports');if(reps.length===0)rEl.innerHTML='<p class="small">ما في بلاغات.</p>';else rEl.innerHTML=reps.map(r=>`<p class="small">🚩 بلاغ على كورس ${r.courseId} من ${escapeHtml(r.by)} - ${r.time}</p>`).join('');}
-function approveOrder(i){let orders=JSON.parse(localStorage.getItem('noor_orders')||'[]');orders[i].status='approved';localStorage.setItem('noor_orders',JSON.stringify(orders));alert('تم قبول الطلب ✅');loadAdminData();}
-function rejectOrder(i){let reason=prompt('سبب الرفض:');if(!reason)return;let orders=JSON.parse(localStorage.getItem('noor_orders')||'[]');orders[i].status='rejected';orders[i].reason=reason;localStorage.setItem('noor_orders',JSON.stringify(orders));alert('تم الرفض');loadAdminData();}
-function approveCourse(i){let pending=JSON.parse(localStorage.getItem('noor_pending')||'[]');let c=pending.splice(i,1)[0];let all=JSON.parse(localStorage.getItem('noor_courses')||'[]');all.unshift(c);localStorage.setItem('noor_pending',JSON.stringify(pending));localStorage.setItem('noor_courses',JSON.stringify(all));allCourses=all;alert('تم نشر الكورس ✅');loadAdminData();}
-function rejectCourse(i){let pending=JSON.parse(localStorage.getItem('noor_pending')||'[]');pending.splice(i,1);localStorage.setItem('noor_pending',JSON.stringify(pending));alert('تم رفض الكورس');loadAdminData();}
-// ===== باقي الوظائف =====
-function checkExam(){let s=(+document.getElementById('q1').value||0);document.getElementById('examResult').innerText=s?'نتيجتك: 100%':'حاول تاني';document.getElementById('certGrade').innerText=s?'100%':'-';if(s){alert('مبروك نجحت! 🎉');show('cert',document.querySelectorAll('nav button')[4]);}}
-function toggleTheme(){document.body.classList.toggle('light');localStorage.setItem('noorbook_theme',document.body.classList.contains('light')?'light':'dark');}
-if(localStorage.getItem('noorbook_theme')==='light') document.body.classList.add('light');
-window.onload=()=>{let logged=localStorage.getItem('noor_logged')||sessionStorage.getItem('noor_logged');let u=JSON.parse(localStorage.getItem('noor_user')||'null');if(logged&&u)enterApp(u);else renderCourses();};
-fetch('https://noorads.vercel.app/api/ads?slug=noorbook').then(r=>r.json()).then(d=>{if(d.ads&&d.ads.length>0){document.getElementById('noorads').innerHTML='<b>📢 إعلان:</b> '+escapeHtml(d.ads[0].title)+'<br><a href="'+escapeHtml(d.ads[0].link)+'" target="_blank" rel="noopener" style="background:#facc15;padding:8px 16px;display:inline-block;margin-top:8px;border-radius:8px;text-decoration:none;color:#000;font-weight:700">شاهد العرض</a>';}else{document.getElementById('noorads').innerHTML='📚 إعلانك هنا - تواصل مع نور أدس';}}).catch(()=>{document.getElementById('noorads').innerHTML='📚 إعلانك هنا - تواصل مع نور أدس';});
+async function realLogin(){
+  let email=document.getElementById('emailInput').value.trim().toLowerCase();
+  let pass=document.getElementById('passwordInput').value;
+  if(!email||!pass) return showErr('اكتب إيميلك وكلمة السر');
+  let {data,error}=await supabaseClient.auth.signInWithPassword({email,password:pass});
+  if(error) return showErr('خطأ دخول: '+error.message+' - تأكد انك أكدت إيميلك');
+  enterAppReal(data.user);
+}
+async function sendRealOtp(){
+  let email=document.getElementById('otpEmail').value.trim().toLowerCase();
+  if(!email) return alert('اكتب إيميلك أولاً');
+  let {error}=await supabaseClient.auth.signInWithOtp({email});
+  if(error) return alert('خطأ: '+error.message);
+  alert('✅ رسلنا كود حقيقي لإيميلك '+email+' - افتح Gmail وشوفو، وشوف Spam لو ما لقيتو');
+}
+async function verifyRealOtp(){
+  let email=document.getElementById('otpEmail').value.trim().toLowerCase();
+  let token=document.getElementById('otpCode').value.trim();
+  if(!token||token.length!==6) return alert('اكتب الكود 6 أرقام الجاك في الإيميل');
+  let {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:'email'});
+  if(error) return alert('الكود غلط أو انتهى: '+error.message);
+  enterAppReal(data.user);
+}
+async function enterAppReal(user){
+  currentUser=user;
+  let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',user.id).single();
+  if(!prof){
+    let name=document.getElementById('fullName').value||user.user_metadata?.full_name||'مستخدم';
+    let phone=document.getElementById('phoneInput').value||user.user_metadata?.phone||'';
+    await supabaseClient.from('profiles').insert({id:user.id,full_name:name,phone:phone,email:user.email});
+    prof={full_name:name,xp:0};
+  }
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('mainHeader').classList.remove('hidden');
+  document.getElementById('appContent').classList.remove('hidden');
+  document.getElementById('welcomeName').textContent=prof.full_name||user.email;
+  document.getElementById('userEmailShow').textContent=user.email;
+  document.getElementById('settingsName').textContent=prof.full_name||'';
+  document.getElementById('settingsContact').textContent=user.email;
+  updateXP(prof.xp||0);
+  show('home',document.querySelectorAll('nav button')[0]);
+  renderCourses(); renderMyCoursesReal(); renderMyOrdersReal(); loadMyCerts();
+}
+function updateXP(x){['xpTop','xpHome','xpSettings'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=x;});}
+async function realLogout(){await supabaseClient.auth.signOut();location.reload();}
+const QBANK={
+"برمجة":[{q:"شنو معنى HTML؟",o:["لغة تنسيق صفحات الويب","لغة ذكاء اصطناعي","قاعدة بيانات","نظام تشغيل"],a:0},{q:"أي رمز للتعليق في JS؟",o:["//","##","**","--"],a:0},{q:"CSS بتستخدم لشنو؟",o:["تنسيق الصفحة","حفظ البيانات","فيروس","ألعاب"],a:0},{q:"أي واحد لغة برمجة؟",o:["Python","Word","Excel","Photoshop"],a:0},{q:"الـ Function هي؟",o:["كتلة كود تنفذ مهمة","صورة","جدول","رابط"],a:0},{q:"شنو معنى Bug؟",o:["خطأ في الكود","حشرة فقط","حماية","متصفح"],a:0},{q:"أي وسم يعمل رابط؟",o:["<a>","<p>","<div>","<img>"],a:0},{q:"قاعدة البيانات بتخزن شنو؟",o:["بيانات منظمة","أغاني فقط","صور فقط","لا شيء"],a:0},{q:"شنو معنى API؟",o:["واجهة لربط التطبيقات","كمبيوتر","لعبة","متصفح"],a:0},{q:"JS بتشتغل وين؟",o:["في المتصفح","في الثلاجة","في الطابعة","في الراديو"],a:0},{q:"شنو هي Loop؟",o:["تكرار تنفيذ كود","حذف كود","تلوين","تحميل"],a:0},{q:"أي واحد محرر كود؟",o:["VS Code","WhatsApp","TikTok","Instagram"],a:0},{q:"الـ Array هي؟",o:["قائمة قيم","صورة","كلمة سر","موقع"],a:0},{q:"شنو معنى Frontend؟",o:["الواجهة البشوفها المستخدم","السيرفر","قاعدة البيانات","الكهرباء"],a:0},{q:"شنو معنى Backend؟",o:["السيرفر والمنطق","الألوان","الخطوط","الصور"],a:0},{q:"if condition بتعمل شنو؟",o:["تنفذ كود لو الشرط صح","تحذف كل شيء","تغير الاسم","توقف النت"],a:0},{q:"شنو هي String؟",o:["نص","رقم فقط","صورة","فيديو"],a:0},{q:"امتداد HTML؟",o:[".html",".mp3",".jpg",".pdf"],a:0},{q:"وسم Button؟",o:["<button>","<text>","<link>","<head>"],a:0},{q:"console.log بتعمل شنو؟",o:["طباعة في الكونسول","حذف ملف","إرسال إيميل","فيديو"],a:0},{q:"Boolean عندو كم قيمة؟",o:["2","1","10","100"],a:0},{q:"شنو معنى Responsive؟",o:["يتكيف مع الجوال والكمبيوتر","سريع فقط","ملون","فيه فيديو"],a:0},{q:"Git لشنو؟",o:["إدارة نسخ الكود","تصميم صور","ألعاب","مقالات"],a:0},{q:"المتغير Variable هو؟",o:["مكان لتخزين قيمة","صورة","زر","ملف صوتي"],a:0},{q:"شنو وظيفة Submit؟",o:["إرسال البيانات","حذف الصفحة","تغيير اللون","إغلاق الجهاز"],a:0}],
+"انجليزي":[{q:"Opposite of 'hot'?",o:["Cold","Big","Fast","Happy"],a:0},{q:"'I ___ a student'",o:["am","is","are","be"],a:0},{q:"Plural of 'book'?",o:["books","bookes","bookz","book"],a:0},{q:"'She ___ to school'",o:["goes","go","going","gone"],a:0},{q:"'happy' means?",o:["سعيد","حزين","غاضب","متعب"],a:0},{q:"'They ___ playing'",o:["are","is","am","be"],a:0},{q:"Past of 'go'?",o:["went","goed","going","goes"],a:0},{q:"'cat' in Arabic?",o:["قطة","كلب","طائر","سمكة"],a:0},{q:"'This is ___ apple'",o:["an","a","the","is"],a:0},{q:"Opposite of 'big'?",o:["small","tall","long","wide"],a:0},{q:"'I have ___ pen'",o:["a","an","the","is"],a:0},{q:"Past of 'eat'?",o:["ate","eated","eating","eats"],a:0},{q:"'quickly' means?",o:["بسرعة","ببطء","بحزن","بصمت"],a:0},{q:"'He ___ my friend'",o:["is","are","am","be"],a:0},{q:"'water'?",o:["ماء","نار","هواء","تراب"],a:0},{q:"'Where ___ you?'",o:["are","is","am","be"],a:0},{q:"Plural of 'child'?",o:["children","childs","childes","child"],a:0},{q:"'thank you'?",o:["شكراً","أهلاً","وداعاً","مرحباً"],a:0},{q:"'I ___ happy'",o:["am","is","are","be"],a:0},{q:"Opposite of 'easy'?",o:["difficult","simple","fast","small"],a:0},{q:"Past of 'write'?",o:["wrote","writed","writing","writes"],a:0},{q:"'beautiful'?",o:["جميل","قبيح","طويل","قصير"],a:0},{q:"'They ___ students'",o:["are","is","am","be"],a:0},{q:"'sun'?",o:["شمس","قمر","نجمة","سحابة"],a:0},{q:"'She ___ a book'",o:["has","have","having","had"],a:0}],
+"رياضيات":[{q:"2+3=?",o:["5","6","4","7"],a:0},{q:"10-4=?",o:["6","5","7","4"],a:0},{q:"5×4=?",o:["20","15","25","10"],a:0},{q:"20÷4=?",o:["5","4","6","10"],a:0},{q:"50% من 100؟",o:["50","25","100","10"],a:0},{q:"3²=?",o:["9","6","12","3"],a:0},{q:"العدد الزوجي؟",o:["4","3","5","7"],a:0},{q:"10+10+10=?",o:["30","20","40","15"],a:0},{q:"7×7=?",o:["49","42","56","35"],a:0},{q:"100÷10=?",o:["10","20","5","100"],a:0},{q:"1/2+1/2=?",o:["1","2","0.5","1.5"],a:0},{q:"15-7=?",o:["8","7","9","6"],a:0},{q:"8×3=?",o:["24","21","27","18"],a:0},{q:"محيط مربع ضلعه 4؟",o:["16","8","12","20"],a:0},{q:"9+6=?",o:["15","14","16","13"],a:0},{q:"25% من 200؟",o:["50","25","100","75"],a:0},{q:"12÷3=?",o:["4","3","6","2"],a:0},{q:"6²=?",o:["36","12","18","30"],a:0},{q:"العدد الأولي؟",o:["7","8","9","10"],a:0},{q:"20-15=?",o:["5","10","15","0"],a:0},{q:"4×6=?",o:["24","20","28","18"],a:0},{q:"10% من 500؟",o:["50","5","100","25"],a:0},{q:"18÷2=?",o:["9","8","7","6"],a:0},{q:"2³=?",o:["8","6","9","12"],a:0},{q:"100-1=?",o:["99","98","101","90"],a:0}],
+"محاسبة":[{q:"المعادلة المحاسبية؟",o:["الأصول = الخصوم + حقوق الملكية","الأصول = الخصوم - الملكية","الربح = الخسارة","الدخل = المصروف"],a:0},{q:"دفتر اليومية؟",o:["يسجل العمليات أول بأول","دفتر رسم","دفتر قصص","ملف صور"],a:0},{q:"الربح؟",o:["الإيراد - المصروف","المصروف - الإيراد","الأصول + الخصوم","الدين فقط"],a:0},{q:"الأصل؟",o:["شيء تملكه الشركة وله قيمة","دين","خسارة","مصروف"],a:0},{q:"الخصم؟",o:["التزام على الشركة","أصل","ربح","إيراد"],a:0},{q:"الميزانية؟",o:["قائمة الأصول والخصوم","قائمة أكل","قائمة طلاب","قائمة أغاني"],a:0},{q:"الإيراد؟",o:["دخل من بيع أو خدمة","خسارة","دين","مصروف"],a:0},{q:"المصروف؟",o:["تكلفة تشغيل الشركة","ربح","أصل","دخل"],a:0},{q:"الفاتورة؟",o:["مستند يثبت البيع","صورة","رسالة","لعبة"],a:0},{q:"رأس المال؟",o:["مال بدأ به المشروع","دين","خسارة","مصروف"],a:0},{q:"القيد المزدوج؟",o:["كل عملية لها مدين ودائن","عملية واحدة","لا قيد","قيد رسم"],a:0},{q:"الصندوق؟",o:["النقدية المتوفرة","البنك فقط","الدين","الخسارة"],a:0},{q:"البنك؟",o:["حساب أموال الشركة في البنك","مصروف","أصل ثابت فقط","لا شيء"],a:0},{q:"الأرباح المحتجزة؟",o:["أرباح لم توزع","خسائر","ديون","مصاريف"],a:0},{q:"الإهلاك؟",o:["نقص قيمة الأصل مع الزمن","زيادة القيمة","ربح","دخل"],a:0},{q:"المدين؟",o:["من أخذ","من أعطى","من باع","من اشترى"],a:0},{q:"الدائن؟",o:["من أعطى","من أخذ","من خسر","من ربح"],a:0},{q:"قائمة الدخل؟",o:["توضح الربح والخسارة","توضح الألوان","توضح الطلاب","توضح الأغاني"],a:0},{q:"الجرد؟",o:["عد البضاعة","عد الطلاب","عد الأغاني","عد الصور"],a:0},{q:"الشيك؟",o:["أمر دفع من البنك","ورقة رسم","بطاقة لعب","رسالة"],a:0},{q:"الخصم التجاري؟",o:["تخفيض على سعر البيع","زيادة سعر","خسارة","دين"],a:0},{q:"القرض؟",o:["مال مستلف يجب سداده","ربح","أصل","دخل"],a:0},{q:"الضريبة؟",o:["مبلغ يدفع للدولة","ربح","هدية","مصروف شخصي"],a:0},{q:"التاجر؟",o:["شخص يبيع ويشتري","يرسم","يغني","ينام"],a:0},{q:"السجل التجاري؟",o:["مستند يثبت تسجيل الشركة","بطاقة لعب","شهادة ميلاد","جواز سفر"],a:0}],
+"أخرى":[{q:"عاصمة السودان؟",o:["الخرطوم","القاهرة","الرياض","دبي"],a:0},{q:"أيام الأسبوع؟",o:["7","5","6","10"],a:0},{q:"أكبر كوكب؟",o:["المشتري","المريخ","الأرض","الزهرة"],a:0},{q:"لون السماء؟",o:["أزرق","أخضر","أحمر","أسود"],a:0},{q:"ألوان قوس قزح؟",o:["7","5","3","10"],a:0},{q:"أول سورة؟",o:["الفاتحة","البقرة","يس","الكهف"],a:0},{q:"أسرع حيوان بري؟",o:["الفهد","الأسد","الحصان","الفيل"],a:0},{q:"شهور السنة؟",o:["12","10","11","13"],a:0},{q:"الغاز الذي نتنفسه؟",o:["الأكسجين","الهيليوم","النيتروجين","الكربون"],a:0},{q:"أكبر قارة؟",o:["آسيا","أفريقيا","أوروبا","أمريكا"],a:0},{q:"عكس 'ليل'؟",o:["نهار","ظلام","نوم","قمر"],a:0},{q:"أرجل العنكبوت؟",o:["8","6","4","10"],a:0},{q:"لغة البرازيل؟",o:["البرتغالية","الإسبانية","الإنجليزية","الفرنسية"],a:0},{q:"أطول نهر؟",o:["النيل","الفرات","دجلة","الأمازون"],a:0},{q:"أول يوم في السودان؟",o:["السبت","الأحد","الاثنين","الجمعة"],a:0},{q:"حروف العربية؟",o:["28","26","30","25"],a:0},{q:"عاصمة مصر؟",o:["القاهرة","الخرطوم","تونس","الجزائر"],a:0},{q:"لون الدم؟",o:["أحمر","أزرق","أخضر","أصفر"],a:0},{q:"كواكب المجموعة؟",o:["8","9","7","10"],a:0},{q:"أكبر محيط؟",o:["الهادي","الأطلسي","الهندي","المتجمد"],a:0},{q:"عملة السودان؟",o:["الجنيه","الدينار","الريال","الدرهم"],a:0},{q:"عكس 'سريع'؟",o:["بطيء","طويل","كبير","قوي"],a:0},{q:"سفينة الصحراء؟",o:["الجمل","الحصان","الفيل","الأسد"],a:0},{q:"أصابع اليد؟",o:["5","4","6","10"],a:0},{q:"أول كلمة نزلت؟",o:["اقرأ","اكتب","اسمع","انظر"],a:0}]
+};
+async function renderCourses(){
+  let q=(document.getElementById('searchCourse')?.value||'').toLowerCase();
+  let cat=document.getElementById('filterCat')?.value||'';
+  let list=document.getElementById('coursesList'); if(!list) return;
+  let {data:courses,[STRIPPED] supabaseClient.from('courses').select('*').eq('status','approved').order('created_at',{ascending:false});
+  if(error){list.innerHTML='<div class="card">خطأ: '+escapeHtml(error.message)+'</div>';return;}
+  let filtered=(courses||[]).filter(c=>(!cat||c.category===cat)&&c.title.toLowerCase().includes(q));
+  if(filtered.length===0){list.innerHTML='<div class="card center"><h3>لسه ما في كورسات منشورة</h3><p class="small">كن أول زول يعمل كورس 🎉</p></div>';return;}
+  list.innerHTML=filtered.map(c=>`<div class="card"><h3>${escapeHtml(c.title)} <span class="badge">${escapeHtml(c.category)}</span></h3><p class="small">${escapeHtml(c.description||'')}</p><p class="small">💰 ${c.price_type==='مدفوع'?escapeHtml(c.price)+' جنيه':'مجاني'} | 👤 ${escapeHtml(c.author_name)}</p><button class="btn" onclick="openCourseReal(${c.id})">ادخل الكورس</button></div>`).join('');
+}
+async function createCourseReal(){
+  let title=document.getElementById('newCourseTitle').value.trim();
+  if(!title) return alert('اكتب اسم الكورس');
+  if(!currentUser) return alert('سجل دخول أولاً');
+  let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single();
+  let lessons=[document.getElementById('newCourseLesson').value||'الدرس الأول',document.getElementById('newCourseLesson2').value||'الدرس الثاني',document.getElementById('newCourseLesson3').value||'الدرس الثالث'];
+  let {error}=await supabaseClient.from('courses').insert({title,description:document.getElementById('newCourseDesc').value,category:document.getElementById('newCourseCat').value,price_type:document.getElementById('newCoursePriceType').value,price:parseInt(document.getElementById('newCoursePrice').value||'0'),author_id:currentUser.id,author_name:prof?.full_name||currentUser.email,lessons:lessons,status:'pending'});
+  if(error) return alert('خطأ: '+error.message);
+  alert('✅ تم إرسال كورسك الحقيقي للأدمن');
+  show('home',null); renderCourses();
+}
+async function openCourseReal(id){
+  let {data:c}=await supabaseClient.from('courses').select('*').eq('id',id).single();
+  if(!c) return;
+  currentCourse=c;
+  document.getElementById('currentCourseTitle').textContent=c.title;
+  document.getElementById('currentCourseBody').innerHTML='<p>'+escapeHtml(c.description||'')+'</p><p class="small">بواسطة: '+escapeHtml(c.author_name)+' | '+escapeHtml(c.category)+' | '+(c.price_type==='مدفوع'?c.price+' جنيه':'مجاني')+'</p>';
+  let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',id).single();
+  let done=prog?.lessons_done||[];
+  let pct=Math.round((done.length/3)*100);
+  document.getElementById('progressBox').innerHTML='<p>📊 تقدمك الحقيقي: <b>'+pct+'%</b></p><div class="progress"><div style="width:'+pct+'%"></div></div><p class="small">أنجزت '+done.length+' من 3 دروس | النهائي: '+(prog?.final_score!=null?prog.final_score+'%':'لسه')+'</p>';
+  let lessons=c.lessons||['الدرس الأول','الدرس الثاني','الدرس الثالث'];
+  document.getElementById('lessonsList').innerHTML=lessons.map((ls,idx)=>{
+    let isDone=done.includes(idx); let locked=idx>0 && !done.includes(idx-1);
+    return `<div class="card"><h3>📖 الدرس ${idx+1}: ${escapeHtml(ls)} ${isDone?'✅':locked?'🔒':''}</h3><button class="btn" ${locked?'disabled style="opacity:.5"':''} onclick="openLessonReal(${idx})">${locked?'مقفول 🔒':isDone?'راجع الدرس':'ابدأ الدرس ▶️'}</button></div>`;
+  }).join('')+`<div class="card" style="border:2px solid #facc15"><h3>🎯 الاختبار النهائي - 25 سؤال × 4%</h3>${done.length<3?'<p>🔒 لازم تنجز 3 دروس أولاً</p>':'<button class="btn" onclick="show(\'exam\',null)">دخول النهائي 🎯</button>'}</div>`;
+  let buy=document.getElementById('currentCourseBuy');
+  buy.innerHTML=c.price_type==='مدفوع'?`<button class="btn" onclick="openBuyReal(${c.id})">اشتري - ${c.price} جنيه - ارفع إشعار بنكك 📸</button>`:'<p class="success">✅ مجاني</p>';
+  show('lessons',null);
+}
+async function openLessonReal(idx){
+  currentLessonIdx=idx;
+  let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',currentCourse.id).single();
+  let done=prog?.lessons_done||[];
+  if(idx>0 && !done.includes(idx-1)) return alert('مقفول - أنجز القبلو أولاً');
+  if(confirm('📖 الدرس '+(idx+1)+'\nاقرأ الدرس كويس، بعدها 3 أسئلة. OK عشان تبدأ؟')) startLessonQuizReal(idx);
+}
+function selectOpt(btn){let q=btn.dataset.q;document.querySelectorAll(`.quiz-opt[data-q="${q}"]`).forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+function startLessonQuizReal(idx){
+  let bank=[...(QBANK[currentCourse.category]||QBANK['أخرى'])];
+  lessonQuizData=[...bank].sort(()=>Math.random()-0.5).slice(0,3);
+  document.getElementById('lessonQuizBox').innerHTML=lessonQuizData.map((q,i)=>`<div class="card"><p><b>سؤال ${i+1}/3:</b> ${escapeHtml(q.q)}</p>${q.o.map((opt,oi)=>`<button class="quiz-opt" data-q="${i}" data-o="${oi}" onclick="selectOpt(this)">${escapeHtml(opt)}</button>`).join('')}</div>`).join('');
+  document.getElementById('lessonQuizResult').innerHTML=''; show('lessonQuiz',null);
+}
+async function submitLessonQuizReal(){
+  let answers=[]; for(let i=0;i<3;i++){let sel=document.querySelector(`.quiz-opt[data-q="${i}"].selected`); if(!sel) return alert('جاوب على الـ 3 أسئلة'); answers.push(parseInt(sel.dataset.o));}
+  let correct=0; lessonQuizData.forEach((q,i)=>{if(answers[i]===q.a) correct++;});
+  let passed=correct>=2; let xp=correct*10;
+  if(passed){
+    let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',currentCourse.id).single();
+    let done=prog?.lessons_done||[];
+    if(!done.includes(currentLessonIdx)) done.push(currentLessonIdx);
+    if(prog) await supabaseClient.from('progress').update({lessons_done:done,xp:(prog.xp||0)+xp}).eq('id',prog.id);
+    else await supabaseClient.from('progress').insert({user_id:currentUser.id,course_id:currentCourse.id,lessons_done:done,xp:xp});
+    let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single();
+    await supabaseClient.from('profiles').update({xp:(prof?.xp||0)+xp}).eq('id',currentUser.id);
+    updateXP((prof?.xp||0)+xp);
+    document.getElementById('lessonQuizResult').innerHTML=`<div class="success" style="font-size:18px">🎉 مبروك! ${correct}/3 ✅ +${xp} XP - اتسجل في قاعدة البيانات</div>`;
+    setTimeout(()=>openCourseReal(currentCourse.id),1500);
+  } else {
+    document.getElementById('lessonQuizResult').innerHTML=`<div class="error" style="display:block">😔 جبت ${correct}/3 - لازم 2 صح. حاول تاني</div>`;
+  }
+}
+function selectFinalOpt(btn){let q=btn.dataset.fq;document.querySelectorAll(`.quiz-opt[data-fq="${q}"]`).forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+async function startFinalExamReal(){
+  if(!currentCourse) return alert('ادخل كورس أولاً');
+  let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',currentCourse.id).single();
+  if(!prog || (prog.lessons_done||[]).length<3) return alert('لازم تنجز 3 دروس أولاً');
+  let bank=[...(QBANK[currentCourse.category]||QBANK['أخرى'])];
+  finalExamData=[...bank].sort(()=>Math.random()-0.5).slice(0,25);
+  document.getElementById('examIntro').classList.add('hidden');
+  document.getElementById('finalExamBox').classList.remove('hidden');
+  document.getElementById('submitFinalBtn').classList.remove('hidden');
+  document.getElementById('finalTimer').classList.remove('hidden');
+  document.getElementById('examResult').innerHTML=''; document.getElementById('reviewBox').innerHTML='';
+  document.getElementById('finalExamBox').innerHTML=finalExamData.map((q,i)=>`<div class="card"><p><b>سؤال ${i+1}/25 - 4%:</b> ${escapeHtml(q.q)}</p>${q.o.map((opt,oi)=>`<button class="quiz-opt" data-fq="${i}" data-o="${oi}" onclick="selectFinalOpt(this)">${escapeHtml(opt)}</button>`).join('')}</div>`).join('');
+  finalSeconds=1800; clearInterval(finalTimerInt);
+  finalTimerInt=setInterval(()=>{finalSeconds--;let m=Math.floor(finalSeconds/60),s=finalSeconds%60;document.getElementById('finalTimer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); if(finalSeconds<=0){clearInterval(finalTimerInt);alert('انتهى الزمن!'); submitFinalExamReal();}},1000);
+}
+async function submitFinalExamReal(){
+  clearInterval(finalTimerInt);
+  let answers=[]; for(let i=0;i<finalExamData.length;i++){let sel=document.querySelector(`.quiz-opt[data-fq="${i}"].selected`); answers.push(sel?parseInt(sel.dataset.o):-1);}
+  let correct=0; finalExamData.forEach((q,i)=>{if(answers[i]===q.a) correct++;});
+  let percent=correct*4; let xp=correct*10; let passed=percent>=60;
+  let grade=percent>=90?'ممتاز 🏆':percent>=80?'جيد جداً ⭐':percent>=70?'جيد 👍':percent>=60?'مقبول ✅':'راسب ❌';
+  let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',currentCourse.id).single();
+  if(prog) await supabaseClient.from('progress').update({final_score:percent,xp:(prog.xp||0)+xp}).eq('id',prog.id);
+  let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single();
+  await supabaseClient.from('profiles').update({xp:(prof?.xp||0)+xp}).eq('id',currentUser.id);
+  updateXP((prof?.xp||0)+xp);
+  document.getElementById('examResult').innerHTML=`<div class="card" style="text-align:center;border:3px solid ${passed?'#22c55e':'#ef4444'}"><h2>${passed?'🎉 مبروك نجحت!':'😔 حاول تاني'}</h2><h1 style="font-size:48px">${percent}%</h1><p>جبت ${correct} من 25 | السؤال = 4% | ${grade} | +${xp} XP</p>${passed?'<p>شهادتك اتسجلت حقيقي في قاعدة البيانات 🎓</p>':''}</div>`;
+  if(passed){
+    let certCode='NB-'+Date.now().toString().slice(-6);
+    await supabaseClient.from('certificates').insert({user_id:currentUser.id,user_name:prof?.full_name||currentUser.email,course_id:currentCourse.id,course_title:currentCourse.title,score:percent,grade:grade,cert_code:certCode});
+    document.getElementById('certName').innerText=prof?.full_name||'';
+    document.getElementById('certCourse').textContent=currentCourse.title;
+    document.getElementById('certGrade').textContent=percent+'%';
+    document.getElementById('certLevel').textContent=grade;
+    document.getElementById('certId').textContent=certCode;
+    loadMyCerts();
+  }
+  document.getElementById('reviewBox').innerHTML='<h3>📋 مراجعة الأخطاء:</h3>'+finalExamData.map((q,i)=>{let ans=answers[i];let ok=ans===q.a;return `<div class="card ${ok?'correct':'wrong'}"><p><b>سؤال ${i+1}:</b> ${escapeHtml(q.q)} ${ok?'✅':'❌'}</p><p class="small">إجابتك: ${ans===-1?'ما جاوبت':escapeHtml(q.o[ans])}<br>الصح: ${escapeHtml(q.o[q.a])}</p></div>`}).join('');
+  document.getElementById('submitFinalBtn').classList.add('hidden'); window.scrollTo(0,0);
+}
+async function loadMyCerts(){
+  if(!currentUser) return;
+  let {data}=await supabaseClient.from('certificates').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+  let el=document.getElementById('myCertsList'); if(!el) return;
+  if(!data||data.length===0){el.innerHTML='';return;}
+  el.innerHTML='<h3>شهاداتك الحقيقية:</h3>'+data.map(c=>`<div class="card"><p><b>${escapeHtml(c.course_title)}</b> - ${c.score}% - ${escapeHtml(c.grade)}</p><p class="small">رقم الشهادة: ${c.cert_code}</p></div>`).join('');
+}
+function openBuyReal(id){currentBuyId=id; supabaseClient.from('courses').select('*').eq('id',id).single().then(({data:c})=>{ document.getElementById('buyInfo').textContent='الكورس: '+c.title+' - '+c.price+' جنيه'; document.getElementById('buyModal').classList.remove('hidden');});}
+async function submitOrderReal(){
+  let file=document.getElementById('receiptFile').files[0];
+  if(!file) return alert('ارفع صورة الإشعار الحقيقية أولاً 📸');
+  let {data:course}=await supabaseClient.from('courses').select('*').eq('id',currentBuyId).single();
+  let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single();
+  let fileName=Date.now()+'-'+file.name;
+  let {error:upErr}=await supabaseClient.storage.from('receipts').upload(fileName,file);
+  if(upErr) return alert('خطأ رفع الصورة: '+upErr.message+' - تأكد انك عملت Bucket اسمو receipts');
+  let {data:pub}=supabaseClient.storage.from('receipts').getPublicUrl(fileName);
+  let {error}=await supabaseClient.from('orders').insert({course_id:currentBuyId,course_title:course.title,buyer_id:currentUser.id,buyer_name:prof?.full_name||currentUser.email,amount:course.price,receipt_url:pub.publicUrl,status:'pending'});
+  if(error) return alert('خطأ: '+error.message);
+  alert('✅ اترسل طلبك الحقيقي بصورة الإشعار - الأدمن حيراجع الصورة');
+  document.getElementById('buyModal').classList.add('hidden');
+  renderMyOrdersReal();
+}
+async function renderMyOrdersReal(){
+  if(!currentUser) return;
+  let {data}=await supabaseClient.from('orders').select('*').eq('buyer_id',currentUser.id).order('created_at',{ascending:false});
+  let el=document.getElementById('myOrdersList'); if(!el) return;
+  if(!data||data.length===0){el.innerHTML='<p class="small">ما عندك طلبات.</p>';return;}
+  el.innerHTML=data.map(o=>`<div class="card"><h3>${escapeHtml(o.course_title)}</h3><p>المبلغ: ${o.amount} | الحالة: ${o.status==='pending'?'⏳ بانتظار الأدمن':o.status==='approved'?'✅ مقبول':'❌ مرفوض'}</p>${o.receipt_url?`<a href="${o.receipt_url}" target="_blank">📸 شوف صورة الإشعار</a>`:''}</div>`).join('');
+}
+async function renderMyCoursesReal(){
+  if(!currentUser) return;
+  let {data}=await supabaseClient.from('courses').select('*').eq('author_id',currentUser.id).order('created_at',{ascending:false});
+  let el=document.getElementById('myCoursesList'); if(!el) return;
+  if(!data||data.length===0){el.innerHTML='<p class="small">لسه ما عندك كورسات.</p>';return;}
+  el.innerHTML=data.map(c=>`<div class="card"><h3>${escapeHtml(c.title)}</h3><p class="small">الحالة: ${c.status==='approved'?'✅ منشور':c.status==='pending'?'⏳ بانتظار الأدمن':'❌ مرفوض'}</p></div>`).join('');
+}
+supabaseClient.auth.getSession().then(({data})=>{if(data.session) enterAppReal(data.session.user); else renderCourses();});
 </script>
 </body>
 </html>
