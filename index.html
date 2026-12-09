@@ -3,93 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نور بوك | Noor Book</title>
+<title>NoorBook - نور بوك</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;font-family:sans-serif} body{margin:0;background:#0f172a;color:#fff}
-header{background:#1e293b;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-.logo{font-size:24px;font-weight:900;color:#facc15} .logo span{color:#fff}
-nav{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap} nav button{background:#334155;color:#fff;border:none;padding:7px 12px;border-radius:20px;cursor:pointer;font-size:13px} nav button.active{background:#facc15;color:#000;font-weight:700}
-.container{max-width:900px;margin:auto;padding:14px} .card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
-.btn{background:#facc15;color:#000;border:none;padding:12px;width:100%;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px} .btn-gray{background:#334155;color:#fff;border:none;padding:10px;width:100%;border-radius:10px;cursor:pointer;margin-top:8px}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:7px 0;background:#fff;color:#000} .hidden{display:none} .small{font-size:12px;opacity:.7;line-height:1.7} .center{text-align:center} .error{color:#ff6b6b;font-size:13px;font-weight:700;display:none} .progress{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin:8px 0} .progress div{height:100%;background:#22c55e} .quiz-opt{display:block;width:100%;text-align:right;background:#334155;color:#fff;border:2px solid transparent;padding:12px;border-radius:12px;margin:6px 0;cursor:pointer} .quiz-opt.selected{background:#facc15;color:#000;font-weight:700} .badge{background:#facc15;color:#000;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800} .timer{background:#ef4444;color:#fff;padding:8px;border-radius:10px;text-align:center;font-weight:800;font-size:18px} .correct{border:2px solid #22c55e!important} .wrong{border:2px solid #ef4444!important} iframe{width:100%;height:220px;border-radius:12px;border:none;background:#000} .video-label{background:#ef4444;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#FFF8E1;padding:15px}
+h1{text-align:center;color:#FF6B00}
+.card{background:#fff;padding:20px;border-radius:15px;max-width:400px;margin:20px auto;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;border:none;border-radius:10px;background:#FF6B00;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px}
+button.secondary{background:#333}
+.msg{text-align:center;margin-top:10px;font-weight:bold;min-height:20px}
+.hidden{display:none}
+.book{background:#fff;padding:15px;border-radius:12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
-<header id="mainHeader" class="hidden"><div class="logo">نور <span>بوك</span> 📚🎬</div><div style="font-size:12px">⭐ نقاطك: <span id="xpTop">0</span> XP | حقيقي - Supabase</div><nav><button class="active" onclick="show('home',this)">الرئيسية</button><button onclick="show('createCourse',this)">+ كورس جديد</button><button onclick="show('myCourses',this)">كورساتي</button><button onclick="show('myOrders',this)">طلباتي</button><button onclick="show('exam',this)">الامتحان النهائي</button><button onclick="show('cert',this)">شهادتي</button><button onclick="show('settings',this)">⚙️ الإعدادات</button></nav></header>
-<div class="container">
-<div id="loginScreen"><div class="card"><div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">تسجيل حقيقي - الكود بيجيك في إيميلك الحقيقي</p></div>
-<input id="fullName" placeholder="الاسم الكامل الثلاثي *">
-<input id="phoneInput" placeholder="رقم الجوال - مثال 0912345678" inputmode="numeric">
-<input id="emailInput" placeholder="البريد الإلكتروني - name@gmail.com">
-<input id="passwordInput" type="password" placeholder="كلمة السر - 6 حروف على الأقل، حرف + رقم">
-<p id="authErr" class="error"></p>
-<button class="btn" onclick="realSignup()">إنشاء حساب حقيقي ✅</button>
-<button class="btn-gray" onclick="realLogin()">عندي حساب - دخول</button>
-<hr><h3 class="center">دخول بالكود - OTP حقيقي</h3>
-<input id="otpEmail" placeholder="إيميلك لإرسال الكود">
-<button class="btn-gray" onclick="sendRealOtp()">إرسال كود حقيقي لإيميلي 📩</button>
-<input id="otpCode" placeholder="اكتب الكود الجاك في الإيميل - 6 أرقام" inputmode="numeric">
-<button class="btn" onclick="verifyRealOtp()">تأكيد الكود والدخول ✅</button>
-<p class="small center">لو ما لقيت الكود، شوف Spam / Junk في Gmail</p></div></div>
 
-<div id="appContent" class="hidden">
-<div id="home"><div class="card"><h2>أهلاً بيك يا <span id="welcomeName"></span> 👋</h2><p>⭐ نقاطك: <b id="xpHome">0</b> XP | حسابك: <b id="userEmailShow"></b></p><button class="btn" onclick="show('createCourse',null)">+ اعمل كورس جديد 🎬</button></div><div class="card"><h3>🔍 ابحث في الكورسات</h3><input id="searchCourse" placeholder="اكتب اسم كورس..." oninput="renderCourses()"><select id="filterCat" onchange="renderCourses()"><option value="">كل المجالات</option><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select></div><div id="coursesList"></div></div>
-<div id="createCourse" class="hidden"><div class="card"><h2>اعمل كورسك 📚🎬 - حقيقي + فيديو</h2><input id="newCourseTitle" placeholder="اسم الكورس *"><textarea id="newCourseDesc" placeholder="وصف الكورس"></textarea><select id="newCourseCat"><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select><select id="newCoursePriceType"><option value="مجاني">مجاني</option><option value="مدفوع">مدفوع</option></select><input id="newCoursePrice" type="number" placeholder="السعر بالجنيه">
-<h3>🎬 الدرس 1</h3><input id="newCourseLesson" placeholder="اسم الدرس 1 - مثال: مقدمة"><input id="newCourseVideo1" placeholder="رابط فيديو اليوتيوب للدرس 1 - مثال: https://youtube.com/watch?v=...">
-<h3>🎬 الدرس 2</h3><input id="newCourseLesson2" placeholder="اسم الدرس 2"><input id="newCourseVideo2" placeholder="رابط فيديو اليوتيوب للدرس 2">
-<h3>🎬 الدرس 3</h3><input id="newCourseLesson3" placeholder="اسم الدرس 3"><input id="newCourseVideo3" placeholder="رابط فيديو اليوتيوب للدرس 3">
-<button class="btn" onclick="createCourseReal()">إرسال للأدمن للمراجعة ⏳</button><p class="small">لو ما عندك فيديو، خلي خانة الفيديو فاضية، الدرس حيكون نص بس. لو عندك فيديو، الصق رابط يوتيوب.</p></div></div>
-<div id="myCourses" class="hidden"><div class="card"><h2>كورساتي 📖</h2><div id="myCoursesList"></div></div></div>
-<div id="myOrders" class="hidden"><div class="card"><h2>طلباتي 🛒 - حقيقية</h2><div id="myOrdersList"></div></div></div>
-<div id="lessons" class="hidden"><div class="card"><h2 id="currentCourseTitle">الكورس</h2><div id="currentCourseBody"></div><div id="progressBox"></div><div id="lessonsList"></div><div id="currentCourseBuy"></div></div></div>
-<div id="lessonQuiz" class="hidden"><div class="card"><h2>📝 اختبار الدرس - 3 أسئلة حقيقية</h2><div id="lessonVideoBox"></div><div id="lessonQuizBox"></div><button class="btn" onclick="submitLessonQuizReal()">سلم اختبار الدرس ✅</button><p id="lessonQuizResult"></p></div></div>
-<div id="exam" class="hidden"><div class="card"><h2>🎯 الامتحان النهائي - 25 سؤال حقيقي</h2><p class="small">السؤال = 4% | النجاح 60% | 30 دقيقة</p><div id="finalTimer" class="timer hidden">30:00</div><div id="examIntro"><p>لازم تنجز 3 دروس أولاً.</p><button class="btn" onclick="startFinalExamReal()">ابدأ الامتحان النهائي 🚀</button></div><div id="finalExamBox" class="hidden"></div><button class="btn hidden" id="submitFinalBtn" onclick="submitFinalExamReal()">سلم الامتحان ✅</button><div id="examResult"></div><div id="reviewBox"></div></div></div>
-<div id="cert" class="hidden"><div class="card" style="text-align:center;border:3px solid #facc15"><h2>🎓 شهادة إتمام - حقيقية</h2><p>تشهد نور بوك بأن</p><h1 id="certName">-</h1><p>أتم كورس</p><p>الكورس: <b id="certCourse">-</b></p><p>النسبة: <b id="certGrade">-</b></p><p>التقدير: <b id="certLevel">-</b></p><p class="small">رقم الشهادة الحقيقي: <span id="certId">-</span></p><button class="btn" onclick="window.print()">طباعة / PDF 🖨️</button></div><div id="myCertsList"></div></div>
-<div id="settings" class="hidden"><div class="card"><h2>⚙️ الإعدادات</h2><p>الاسم: <b id="settingsName"></b></p><p>الإيميل: <b id="settingsContact"></b></p><p>⭐ نقاطك: <b id="xpSettings">0</b> XP</p><button class="btn" style="background:#ef4444;color:#fff" onclick="realLogout()">تسجيل خروج</button></div></div>
+<h1>📚 NoorBook - نور بوك</h1>
+
+<!-- شاشة التسجيل / الدخول -->
+<div id="authBox" class="card">
+  <h2 style="text-align:center">إنشاء حساب / دخول</h2>
+  <input id="name" placeholder="الاسم الكامل - مثال: أحمد محمد علي">
+  <input id="phone" placeholder="رقم الجوال - مثال: 0912345678">
+  <input id="email" type="email" placeholder="الإيميل - مثال: ahmed123@gmail.com">
+  <input id="password" type="password" placeholder="كلمة السر">
+  <button onclick="register()">✅ إنشاء حساب ودخول طوالي</button>
+  <button class="secondary" onclick="login()">🔑 عندي حساب - دخول</button>
+  <div id="msg" class="msg"></div>
+  <p style="text-align:center;font-size:13px;color:#666">ما بنرسل كود ولا رابط، تسجيلك بيدخل طوالي</p>
 </div>
-<div id="buyModal" class="hidden"><div class="card"><h2>شراء الكورس 💰 - حقيقي</h2><p id="buyInfo"></p><input type="file" id="receiptFile" accept="image/*"><button class="btn" onclick="submitOrderReal()">تأكيد الطلب بصورة الإشعار ✅</button><button class="btn-gray" onclick="document.getElementById('buyModal').classList.add('hidden')">إلغاء</button></div></div>
+
+<!-- شاشة الموقع بعد الدخول -->
+<div id="homeBox" class="card hidden">
+  <h2 id="welcome"></h2>
+  <p id="userEmail"></p>
+  <div class="book"><span>📖 كتاب الرياضيات - الصف الثالث</span><b>5000 ج</b></div>
+  <div class="book"><span>📖 كتاب العربي - الصف الثاني</span><b>4500 ج</b></div>
+  <div class="book"><span>📖 كتاب العلوم - الصف الأول</span><b>4000 ج</b></div>
+  <button class="secondary" onclick="logout()">تسجيل خروج</button>
 </div>
 
 <script>
+// ============ إعدادات Kasala ============
 const SUPABASE_URL = "https://gnkczzdoaguhoqkgstex.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_IMv0-y66geBwIN3gwidDvQ_5LNQkZN8";
+const SUPABASE_ANON_KEY = "sb_publishable_IMv0-y66geBwIN3gwidDvQ_5LNQkZN8"; // <-- الصق هنا مفتاح anon بتاع Kasala
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-function getYoutubeEmbed(url){ if(!url) return ''; let id=''; let m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/); if(m) id=m[1]; else return ''; return 'https://www.youtube.com/embed/'+id; }
-let currentUser=null, currentCourse=null, currentLessonIdx=0, lessonQuizData=[], finalExamData=[], finalTimerInt=null, finalSeconds=1800, currentBuyId=null;
-function show(id,btn){document.querySelectorAll('#appContent > div').forEach(d=>d.classList.add('hidden'));let t=document.getElementById(id);if(t)t.classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
-function showErr(msg){let e=document.getElementById('authErr');e.textContent=msg;e.style.display='block';}
-async function realSignup(){ let name=document.getElementById('fullName').value.trim(); let phone=document.getElementById('phoneInput').value.trim(); let email=document.getElementById('emailInput').value.trim().toLowerCase(); let pass=document.getElementById('passwordInput').value; if(name.split(' ').filter(Boolean).length<2) return showErr('اكتب اسمك الثلاثي كامل'); if(!/^09\d{8}$/.test(phone)) return showErr('رقم غلط! اكتب 09xxxxxxxx'); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('إيميل غلط'); if(pass.length<6||!/[A-Za-z]/.test(pass)||!/[0-9]/.test(pass)) return showErr('كلمة السر لازم 6 حروف وفيها حرف ورقم'); let {data,error}=await supabaseClient.auth.signUp({email,password:pass,options:{data:{full_name:name,phone:phone}}}); if(error) return showErr('خطأ: '+error.message); alert('✅ اتعمل حسابك الحقيقي! افتح إيميلك وأكد الحساب، بعدين اعمل دخول.'); }
-async function realLogin(){ let email=document.getElementById('emailInput').value.trim().toLowerCase(); let pass=document.getElementById('passwordInput').value; if(!email||!pass) return showErr('اكتب إيميلك وكلمة السر'); let {data,error}=await supabaseClient.auth.signInWithPassword({email,password:pass}); if(error) return showErr('خطأ دخول: '+error.message); enterAppReal(data.user); }
-async function sendRealOtp(){ let email=document.getElementById('otpEmail').value.trim().toLowerCase(); if(!email) return alert('اكتب إيميلك أولاً'); let {error}=await supabaseClient.auth.signInWithOtp({email}); if(error) return alert('خطأ: '+error.message); alert('✅ رسلنا كود حقيقي لإيميلك '+email); }
-async function verifyRealOtp(){ let email=document.getElementById('otpEmail').value.trim().toLowerCase(); let token=document.getElementById('otpCode').value.trim(); if(!token||token.length!==6) return alert('اكتب الكود 6 أرقام'); let {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:'email'}); if(error) return alert('الكود غلط: '+error.message); enterAppReal(data.user); }
-async function enterAppReal(user){ currentUser=user; let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',user.id).single(); if(!prof){ let name=document.getElementById('fullName').value||user.user_metadata?.full_name||'مستخدم'; let phone=document.getElementById('phoneInput').value||user.user_metadata?.phone||''; await supabaseClient.from('profiles').insert({id:user.id,full_name:name,phone:phone,email:user.email}); prof={full_name:name,xp:0}; } document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('mainHeader').classList.remove('hidden'); document.getElementById('appContent').classList.remove('hidden'); document.getElementById('welcomeName').textContent=prof.full_name||user.email; document.getElementById('userEmailShow').textContent=user.email; document.getElementById('settingsName').textContent=prof.full_name||''; document.getElementById('settingsContact').textContent=user.email; updateXP(prof.xp||0); show('home',document.querySelectorAll('nav button')[0]); renderCourses(); renderMyCoursesReal(); renderMyOrdersReal(); loadMyCerts(); }
-function updateXP(x){['xpTop','xpHome','xpSettings'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=x;});}
-async function realLogout(){await supabaseClient.auth.signOut();location.reload();}
-const QBANK={
-"برمجة":[{q:"شنو معنى HTML؟",o:["لغة تنسيق صفحات الويب","لغة ذكاء اصطناعي","قاعدة بيانات","نظام تشغيل"],a:0},{q:"أي رمز للتعليق في JS؟",o:["//","##","**","--"],a:0},{q:"CSS بتستخدم لشنو؟",o:["تنسيق الصفحة","حفظ البيانات","فيروس","ألعاب"],a:0},{q:"أي واحد لغة برمجة؟",o:["Python","Word","Excel","Photoshop"],a:0},{q:"الـ Function هي؟",o:["كتلة كود تنفذ مهمة","صورة","جدول","رابط"],a:0},{q:"شنو معنى Bug؟",o:["خطأ في الكود","حشرة فقط","حماية","متصفح"],a:0},{q:"أي وسم يعمل رابط؟",o:["<a>","<p>","<div>","<img>"],a:0},{q:"قاعدة البيانات بتخزن شنو؟",o:["بيانات منظمة","أغاني فقط","صور فقط","لا شيء"],a:0},{q:"شنو معنى API؟",o:["واجهة لربط التطبيقات","كمبيوتر","لعبة","متصفح"],a:0},{q:"JS بتشتغل وين؟",o:["في المتصفح","في الثلاجة","في الطابعة","في الراديو"],a:0},{q:"شنو هي Loop؟",o:["تكرار تنفيذ كود","حذف كود","تلوين","تحميل"],a:0},{q:"أي واحد محرر كود؟",o:["VS Code","WhatsApp","TikTok","Instagram"],a:0},{q:"الـ Array هي؟",o:["قائمة قيم","صورة","كلمة سر","موقع"],a:0},{q:"شنو معنى Frontend؟",o:["الواجهة البشوفها المستخدم","السيرفر","قاعدة البيانات","الكهرباء"],a:0},{q:"شنو معنى Backend؟",o:["السيرفر والمنطق","الألوان","الخطوط","الصور"],a:0},{q:"if condition بتعمل شنو؟",o:["تنفذ كود لو الشرط صح","تحذف كل شيء","تغير الاسم","توقف النت"],a:0},{q:"شنو هي String؟",o:["نص","رقم فقط","صورة","فيديو"],a:0},{q:"امتداد HTML؟",o:[".html",".mp3",".jpg",".pdf"],a:0},{q:"وسم Button؟",o:["<button>","<text>","<link>","<head>"],a:0},{q:"console.log بتعمل شنو؟",o:["طباعة في الكونسول","حذف ملف","إرسال إيميل","فيديو"],a:0},{q:"Boolean عندو كم قيمة؟",o:["2","1","10","100"],a:0},{q:"شنو معنى Responsive؟",o:["يتكيف مع الجوال والكمبيوتر","سريع فقط","ملون","فيه فيديو"],a:0},{q:"Git لشنو؟",o:["إدارة نسخ الكود","تصميم صور","ألعاب","مقالات"],a:0},{q:"المتغير Variable هو؟",o:["مكان لتخزين قيمة","صورة","زر","ملف صوتي"],a:0},{q:"شنو وظيفة Submit؟",o:["إرسال البيانات","حذف الصفحة","تغيير اللون","إغلاق الجهاز"],a:0}],
-"انجليزي":[{q:"Opposite of 'hot'?",o:["Cold","Big","Fast","Happy"],a:0},{q:"'I ___ a student'",o:["am","is","are","be"],a:0},{q:"Plural of 'book'?",o:["books","bookes","bookz","book"],a:0},{q:"'She ___ to school'",o:["goes","go","going","gone"],a:0},{q:"'happy' means?",o:["سعيد","حزين","غاضب","متعب"],a:0},{q:"'They ___ playing'",o:["are","is","am","be"],a:0},{q:"Past of 'go'?",o:["went","goed","going","goes"],a:0},{q:"'cat' in Arabic?",o:["قطة","كلب","طائر","سمكة"],a:0},{q:"'This is ___ apple'",o:["an","a","the","is"],a:0},{q:"Opposite of 'big'?",o:["small","tall","long","wide"],a:0},{q:"'I have ___ pen'",o:["a","an","the","is"],a:0},{q:"Past of 'eat'?",o:["ate","eated","eating","eats"],a:0},{q:"'quickly' means?",o:["بسرعة","ببطء","بحزن","بصمت"],a:0},{q:"'He ___ my friend'",o:["is","are","am","be"],a:0},{q:"'water'?",o:["ماء","نار","هواء","تراب"],a:0},{q:"'Where ___ you?'",o:["are","is","am","be"],a:0},{q:"Plural of 'child'?",o:["children","childs","childes","child"],a:0},{q:"'thank you'?",o:["شكراً","أهلاً","وداعاً","مرحباً"],a:0},{q:"'I ___ happy'",o:["am","is","are","be"],a:0},{q:"Opposite of 'easy'?",o:["difficult","simple","fast","small"],a:0},{q:"Past of 'write'?",o:["wrote","writed","writing","writes"],a:0},{q:"'beautiful'?",o:["جميل","قبيح","طويل","قصير"],a:0},{q:"'They ___ students'",o:["are","is","am","be"],a:0},{q:"'sun'?",o:["شمس","قمر","نجمة","سحابة"],a:0},{q:"'She ___ a book'",o:["has","have","having","had"],a:0}],
-"رياضيات":[{q:"2+3=?",o:["5","6","4","7"],a:0},{q:"10-4=?",o:["6","5","7","4"],a:0},{q:"5×4=?",o:["20","15","25","10"],a:0},{q:"20÷4=?",o:["5","4","6","10"],a:0},{q:"50% من 100؟",o:["50","25","100","10"],a:0},{q:"3²=?",o:["9","6","12","3"],a:0},{q:"العدد الزوجي؟",o:["4","3","5","7"],a:0},{q:"10+10+10=?",o:["30","20","40","15"],a:0},{q:"7×7=?",o:["49","42","56","35"],a:0},{q:"100÷10=?",o:["10","20","5","100"],a:0},{q:"1/2+1/2=?",o:["1","2","0.5","1.5"],a:0},{q:"15-7=?",o:["8","7","9","6"],a:0},{q:"8×3=?",o:["24","21","27","18"],a:0},{q:"محيط مربع ضلعه 4؟",o:["16","8","12","20"],a:0},{q:"9+6=?",o:["15","14","16","13"],a:0},{q:"25% من 200؟",o:["50","25","100","75"],a:0},{q:"12÷3=?",o:["4","3","6","2"],a:0},{q:"6²=?",o:["36","12","18","30"],a:0},{q:"العدد الأولي؟",o:["7","8","9","10"],a:0},{q:"20-15=?",o:["5","10","15","0"],a:0},{q:"4×6=?",o:["24","20","28","18"],a:0},{q:"10% من 500؟",o:["50","5","100","25"],a:0},{q:"18÷2=?",o:["9","8","7","6"],a:0},{q:"2³=?",o:["8","6","9","12"],a:0},{q:"100-1=?",o:["99","98","101","90"],a:0}],
-"محاسبة":[{q:"المعادلة المحاسبية؟",o:["الأصول = الخصوم + حقوق الملكية","الأصول = الخصوم - الملكية","الربح = الخسارة","الدخل = المصروف"],a:0},{q:"دفتر اليومية؟",o:["يسجل العمليات أول بأول","دفتر رسم","دفتر قصص","ملف صور"],a:0},{q:"الربح؟",o:["الإيراد - المصروف","المصروف - الإيراد","الأصول + الخصوم","الدين فقط"],a:0},{q:"الأصل؟",o:["شيء تملكه الشركة وله قيمة","دين","خسارة","مصروف"],a:0},{q:"الخصم؟",o:["التزام على الشركة","أصل","ربح","إيراد"],a:0},{q:"الميزانية؟",o:["قائمة الأصول والخصوم","قائمة أكل","قائمة طلاب","قائمة أغاني"],a:0},{q:"الإيراد؟",o:["دخل من بيع أو خدمة","خسارة","دين","مصروف"],a:0},{q:"المصروف؟",o:["تكلفة تشغيل الشركة","ربح","أصل","دخل"],a:0},{q:"الفاتورة؟",o:["مستند يثبت البيع","صورة","رسالة","لعبة"],a:0},{q:"رأس المال؟",o:["مال بدأ به المشروع","دين","خسارة","مصروف"],a:0},{q:"القيد المزدوج؟",o:["كل عملية لها مدين ودائن","عملية واحدة","لا قيد","قيد رسم"],a:0},{q:"الصندوق؟",o:["النقدية المتوفرة","البنك فقط","الدين","الخسارة"],a:0},{q:"البنك؟",o:["حساب أموال الشركة في البنك","مصروف","أصل ثابت فقط","لا شيء"],a:0},{q:"الأرباح المحتجزة؟",o:["أرباح لم توزع","خسائر","ديون","مصاريف"],a:0},{q:"الإهلاك؟",o:["نقص قيمة الأصل مع الزمن","زيادة القيمة","ربح","دخل"],a:0},{q:"المدين؟",o:["من أخذ","من أعطى","من باع","من اشترى"],a:0},{q:"الدائن؟",o:["من أعطى","من أخذ","من خسر","من ربح"],a:0},{q:"قائمة الدخل؟",o:["توضح الربح والخسارة","توضح الألوان","توضح الطلاب","توضح الأغاني"],a:0},{q:"الجرد؟",o:["عد البضاعة","عد الطلاب","عد الأغاني","عد الصور"],a:0},{q:"الشيك؟",o:["أمر دفع من البنك","ورقة رسم","بطاقة لعب","رسالة"],a:0},{q:"الخصم التجاري؟",o:["تخفيض على سعر البيع","زيادة سعر","خسارة","دين"],a:0},{q:"القرض؟",o:["مال مستلف يجب سداده","ربح","أصل","دخل"],a:0},{q:"الضريبة؟",o:["مبلغ يدفع للدولة","ربح","هدية","مصروف شخصي"],a:0},{q:"التاجر؟",o:["شخص يبيع ويشتري","يرسم","يغني","ينام"],a:0},{q:"السجل التجاري؟",o:["مستند يثبت تسجيل الشركة","بطاقة لعب","شهادة ميلاد","جواز سفر"],a:0}],
-"أخرى":[{q:"عاصمة السودان؟",o:["الخرطوم","القاهرة","الرياض","دبي"],a:0},{q:"أيام الأسبوع؟",o:["7","5","6","10"],a:0},{q:"أكبر كوكب؟",o:["المشتري","المريخ","الأرض","الزهرة"],a:0},{q:"لون السماء؟",o:["أزرق","أخضر","أحمر","أسود"],a:0},{q:"ألوان قوس قزح؟",o:["7","5","3","10"],a:0},{q:"أول سورة؟",o:["الفاتحة","البقرة","يس","الكهف"],a:0},{q:"أسرع حيوان بري؟",o:["الفهد","الأسد","الحصان","الفيل"],a:0},{q:"شهور السنة؟",o:["12","10","11","13"],a:0},{q:"الغاز الذي نتنفسه؟",o:["الأكسجين","الهيليوم","النيتروجين","الكربون"],a:0},{q:"أكبر قارة؟",o:["آسيا","أفريقيا","أوروبا","أمريكا"],a:0},{q:"عكس 'ليل'؟",o:["نهار","ظلام","نوم","قمر"],a:0},{q:"أرجل العنكبوت؟",o:["8","6","4","10"],a:0},{q:"لغة البرازيل؟",o:["البرتغالية","الإسبانية","الإنجليزية","الفرنسية"],a:0},{q:"أطول نهر؟",o:["النيل","الفرات","دجلة","الأمازون"],a:0},{q:"أول يوم في السودان؟",o:["السبت","الأحد","الاثنين","الجمعة"],a:0},{q:"حروف العربية؟",o:["28","26","30","25"],a:0},{q:"عاصمة مصر؟",o:["القاهرة","الخرطوم","تونس","الجزائر"],a:0},{q:"لون الدم؟",o:["أحمر","أزرق","أخضر","أصفر"],a:0},{q:"كواكب المجموعة؟",o:["8","9","7","10"],a:0},{q:"أكبر محيط؟",o:["الهادي","الأطلسي","الهندي","المتجمد"],a:0},{q:"عملة السودان؟",o:["الجنيه","الدينار","الريال","الدرهم"],a:0},{q:"عكس 'سريع'؟",o:["بطيء","طويل","كبير","قوي"],a:0},{q:"سفينة الصحراء؟",o:["الجمل","الحصان","الفيل","الأسد"],a:0},{q:"أصابع اليد؟",o:["5","4","6","10"],a:0},{q:"أول كلمة نزلت؟",o:["اقرأ","اكتب","اسمع","انظر"],a:0}]
-};
-async function renderCourses(){ let q=(document.getElementById('searchCourse')?.value||'').toLowerCase(); let cat=document.getElementById('filterCat')?.value||''; let list=document.getElementById('coursesList'); if(!list) return; let {data:courses,error}=await supabaseClient.from('courses').select('*').eq('status','approved').order('created_at',{ascending:false}); if(error){list.innerHTML='<div class="card">خطأ: '+escapeHtml(error.message)+'</div>';return;} let filtered=(courses||[]).filter(c=>(!cat||c.category===cat)&&c.title.toLowerCase().includes(q)); if(filtered.length===0){list.innerHTML='<div class="card center"><h3>لسه ما في كورسات منشورة</h3><p class="small">كن أول زول يعمل كورس 🎉</p></div>';return;} list.innerHTML=filtered.map(c=>{ let lessons=c.lessons||[]; let hasVideo=lessons.some(l=>typeof l==='object'&&l.video); return `<div class="card"><h3>${escapeHtml(c.title)} <span class="badge">${escapeHtml(c.category)}</span> ${hasVideo?'<span class="video-label">🎬 فيهو فيديو</span>':''}</h3><p class="small">${escapeHtml(c.description||'')}</p><p class="small">💰 ${c.price_type==='مدفوع'?escapeHtml(c.price)+' جنيه':'مجاني'} | 👤 ${escapeHtml(c.author_name)}</p><button class="btn" onclick="openCourseReal(${c.id})">ادخل الكورس</button></div>`}).join(''); }
-async function createCourseReal(){ let title=document.getElementById('newCourseTitle').value.trim(); if(!title) return alert('اكتب اسم الكورس'); if(!currentUser) return alert('سجل دخول أولاً'); let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single(); let lessons=[{title:document.getElementById('newCourseLesson').value||'الدرس الأول',video:document.getElementById('newCourseVideo1').value.trim()},{title:document.getElementById('newCourseLesson2').value||'الدرس الثاني',video:document.getElementById('newCourseVideo2').value.trim()},{title:document.getElementById('newCourseLesson3').value||'الدرس الثالث',video:document.getElementById('newCourseVideo3').value.trim()}]; let {error}=await supabaseClient.from('courses').insert({title,description:document.getElementById('newCourseDesc').value,category:document.getElementById('newCourseCat').value,price_type:document.getElementById('newCoursePriceType').value,price:parseInt(document.getElementById('newCoursePrice').value||'0'),author_id:currentUser.id,author_name:prof?.full_name||currentUser.email,lessons:lessons,status:'pending'}); if(error) return alert('خطأ: '+error.message); alert('✅ تم إرسال كورسك بالفيديو للأدمن'); show('home',null); renderCourses(); }
-async function openCourseReal(id){ let {data:c}=await supabaseClient.from('courses').select('*').eq('id',id).single(); if(!c) return; currentCourse=c; document.getElementById('currentCourseTitle').textContent=c.title; document.getElementById('currentCourseBody').innerHTML='<p>'+escapeHtml(c.description||'')+'</p><p class="small">بواسطة: '+escapeHtml(c.author_name)+' | '+escapeHtml(c.category)+' | '+(c.price_type==='مدفوع'?c.price+' جنيه':'مجاني')+'</p>'; let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',id).single(); let done=prog?.lessons_done||[]; let pct=Math.round((done.length/3)*100); document.getElementById('progressBox').innerHTML='<p>📊 تقدمك الحقيقي: <b>'+pct+'%</b></p><div class="progress"><div style="width:'+pct+'%"></div></div><p class="small">أنجزت '+done.length+' من 3 دروس | النهائي: '+(prog?.final_score!=null?prog.final_score+'%':'لسه')+'</p>'; let lessons=c.lessons||[]; document.getElementById('lessonsList').innerHTML=lessons.map((ls,idx)=>{ let title=typeof ls==='object'?ls.title:ls; let video=typeof ls==='object'?ls.video:''; let isDone=done.includes(idx); let locked=idx>0 && !done.includes(idx-1); let embed=getYoutubeEmbed(video); return `<div class="card"><h3>📖 الدرس ${idx+1}: ${escapeHtml(title)} ${isDone?'✅':locked?'🔒':''} ${video?'<span class="video-label">🎬 فيديو</span>':''}</h3>${embed?`<iframe src="${embed}" allowfullscreen></iframe>`:video?`<a href="${escapeHtml(video)}" target="_blank">🎬 افتح الفيديو</a>`:'<p class="small">درس نصي - ما فيهو فيديو</p>'}<button class="btn" ${locked?'disabled style="opacity:.5"':''} onclick="openLessonReal(${idx})">${locked?'مقفول 🔒':isDone?'راجع الدرس':'ابدأ الدرس ▶️'}</button></div>`; }).join('')+`<div class="card" style="border:2px solid #facc15"><h3>🎯 الاختبار النهائي - 25 سؤال × 4%</h3>${done.length<3?'<p>🔒 لازم تنجز 3 دروس أولاً</p>':'<button class="btn" onclick="show(\'exam\',null)">دخول النهائي 🎯</button>'}</div>`; let buy=document.getElementById('currentCourseBuy'); buy.innerHTML=c.price_type==='مدفوع'?`<button class="btn" onclick="openBuyReal(${c.id})">اشتري - ${c.price} جنيه - ارفع إشعار بنكك 📸</button>`:'<p style="color:#22c55e;font-weight:700">✅ مجاني</p>'; show('lessons',null); }
-async function openLessonReal(idx){ currentLessonIdx=idx; let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',currentCourse.id).single(); let done=prog?.lessons_done||[]; if(idx>0 && !done.includes(idx-1)) return alert('مقفول - أنجز القبلو أولاً'); if(confirm('📖 الدرس '+(idx+1)+'\nحضر الفيديو كويس، بعدها 3 أسئلة. OK عشان تبدأ؟')) startLessonQuizReal(idx); }
-function selectOpt(btn){let q=btn.dataset.q;document.querySelectorAll(`.quiz-opt[data-q="${q}"]`).forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
-function startLessonQuizReal(idx){ let bank=[...(QBANK[currentCourse.category]||QBANK['أخرى'])]; lessonQuizData=[...bank].sort(()=>Math.random()-0.5).slice(0,3); let ls=(currentCourse.lessons||[])[idx]; let video=typeof ls==='object'?ls.video:''; let embed=getYoutubeEmbed(video); document.getElementById('lessonVideoBox').innerHTML=embed?`<p><span class="video-label">🎬 فيديو الدرس</span></p><iframe src="${embed}" allowfullscreen></iframe><p class="small">احضر الفيديو أولاً، بعدين جاوب</p>`:video?`<a href="${escapeHtml(video)}" target="_blank">🎬 افتح فيديو الدرس</a>`:'<p class="small">درس نصي - ما فيهو فيديو</p>'; document.getElementById('lessonQuizBox').innerHTML=lessonQuizData.map((q,i)=>`<div class="card"><p><b>سؤال ${i+1}/3:</b> ${escapeHtml(q.q)}</p>${q.o.map((opt,oi)=>`<button class="quiz-opt" data-q="${i}" data-o="${oi}" onclick="selectOpt(this)">${escapeHtml(opt)}</button>`).join('')}</div>`).join(''); document.getElementById('lessonQuizResult').innerHTML=''; show('lessonQuiz',null); }
-async function submitLessonQuizReal(){ let answers=[]; for(let i=0;i<3;i++){let sel=document.querySelector(`.quiz-opt[data-q="${i}"].selected`); if(!sel) return alert('جاوب على الـ 3 أسئلة'); answers.push(parseInt(sel.dataset.o));} let correct=0; lessonQuizData.forEach((q,i)=>{if(answers[i]===q.a) correct++;}); let passed=correct>=2; let xp=correct*10; if(passed){ let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',currentCourse.id).single(); let done=prog?.lessons_done||[]; if(!done.includes(currentLessonIdx)) done.push(currentLessonIdx); if(prog) await supabaseClient.from('progress').update({lessons_done:done,xp:(prog.xp||0)+xp}).eq('id',prog.id); else await supabaseClient.from('progress').insert({user_id:currentUser.id,course_id:currentCourse.id,lessons_done:done,xp:xp}); let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single(); await supabaseClient.from('profiles').update({xp:(prof?.xp||0)+xp}).eq('id',currentUser.id); updateXP((prof?.xp||0)+xp); document.getElementById('lessonQuizResult').innerHTML=`<div style="color:#22c55e;font-size:18px;font-weight:700">🎉 مبروك! ${correct}/3 ✅ +${xp} XP</div>`; setTimeout(()=>openCourseReal(currentCourse.id),1500); } else { document.getElementById('lessonQuizResult').innerHTML=`<div class="error" style="display:block">😔 جبت ${correct}/3 - لازم 2 صح. حاول تاني</div>`; } }
-function selectFinalOpt(btn){let q=btn.dataset.fq;document.querySelectorAll(`.quiz-opt[data-fq="${q}"]`).forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
-async function startFinalExamReal(){ if(!currentCourse) return alert('ادخل كورس أولاً'); let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',currentCourse.id).single(); if(!prog || (prog.lessons_done||[]).length<3) return alert('لازم تنجز 3 دروس أولاً'); let bank=[...(QBANK[currentCourse.category]||QBANK['أخرى'])]; finalExamData=[...bank].sort(()=>Math.random()-0.5).slice(0,25); document.getElementById('examIntro').classList.add('hidden'); document.getElementById('finalExamBox').classList.remove('hidden'); document.getElementById('submitFinalBtn').classList.remove('hidden'); document.getElementById('finalTimer').classList.remove('hidden'); document.getElementById('examResult').innerHTML=''; document.getElementById('reviewBox').innerHTML=''; document.getElementById('finalExamBox').innerHTML=finalExamData.map((q,i)=>`<div class="card"><p><b>سؤال ${i+1}/25 - 4%:</b> ${escapeHtml(q.q)}</p>${q.o.map((opt,oi)=>`<button class="quiz-opt" data-fq="${i}" data-o="${oi}" onclick="selectFinalOpt(this)">${escapeHtml(opt)}</button>`).join('')}</div>`).join(''); finalSeconds=1800; clearInterval(finalTimerInt); finalTimerInt=setInterval(()=>{finalSeconds--;let m=Math.floor(finalSeconds/60),s=finalSeconds%60;document.getElementById('finalTimer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); if(finalSeconds<=0){clearInterval(finalTimerInt);alert('انتهى الزمن!'); submitFinalExamReal();}},1000); }
-async function submitFinalExamReal(){ clearInterval(finalTimerInt); let answers=[]; for(let i=0;i<finalExamData.length;i++){let sel=document.querySelector(`.quiz-opt[data-fq="${i}"].selected`); answers.push(sel?parseInt(sel.dataset.o):-1);} let correct=0; finalExamData.forEach((q,i)=>{if(answers[i]===q.a) correct++;}); let percent=correct*4; let xp=correct*10; let passed=percent>=60; let grade=percent>=90?'ممتاز 🏆':percent>=80?'جيد جداً ⭐':percent>=70?'جيد 👍':percent>=60?'مقبول ✅':'راسب ❌'; let {data:prog}=await supabaseClient.from('progress').select('*').eq('user_id',currentUser.id).eq('course_id',currentCourse.id).single(); if(prog) await supabaseClient.from('progress').update({final_score:percent,xp:(prog.xp||0)+xp}).eq('id',prog.id); let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single(); await supabaseClient.from('profiles').update({xp:(prof?.xp||0)+xp}).eq('id',currentUser.id); updateXP((prof?.xp||0)+xp); document.getElementById('examResult').innerHTML=`<div class="card" style="text-align:center;border:3px solid ${passed?'#22c55e':'#ef4444'}"><h2>${passed?'🎉 مبروك نجحت!':'😔 حاول تاني'}</h2><h1 style="font-size:48px">${percent}%</h1><p>جبت ${correct} من 25 | السؤال = 4% | ${grade} | +${xp} XP</p></div>`; if(passed){ let certCode='NB-'+Date.now().toString().slice(-6); await supabaseClient.from('certificates').insert({user_id:currentUser.id,user_name:prof?.full_name||currentUser.email,course_id:currentCourse.id,course_title:currentCourse.title,score:percent,grade:grade,cert_code:certCode}); document.getElementById('certName').innerText=prof?.full_name||''; document.getElementById('certCourse').textContent=currentCourse.title; document.getElementById('certGrade').textContent=percent+'%'; document.getElementById('certLevel').textContent=grade; document.getElementById('certId').textContent=certCode; loadMyCerts(); } document.getElementById('reviewBox').innerHTML='<h3>📋 مراجعة الأخطاء:</h3>'+finalExamData.map((q,i)=>{let ans=answers[i];let ok=ans===q.a;return `<div class="card ${ok?'correct':'wrong'}"><p><b>سؤال ${i+1}:</b> ${escapeHtml(q.q)} ${ok?'✅':'❌'}</p><p class="small">إجابتك: ${ans===-1?'ما جاوبت':escapeHtml(q.o[ans])}<br>الصح: ${escapeHtml(q.o[q.a])}</p></div>`}).join(''); document.getElementById('submitFinalBtn').classList.add('hidden'); window.scrollTo(0,0); }
-async function loadMyCerts(){ if(!currentUser) return; let {data}=await supabaseClient.from('certificates').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}); let el=document.getElementById('myCertsList'); if(!el) return; if(!data||data.length===0){el.innerHTML='';return;} el.innerHTML='<h3>شهاداتك الحقيقية:</h3>'+data.map(c=>`<div class="card"><p><b>${escapeHtml(c.course_title)}</b> - ${c.score}% - ${escapeHtml(c.grade)}</p><p class="small">رقم الشهادة: ${c.cert_code}</p></div>`).join(''); }
-function openBuyReal(id){currentBuyId=id; supabaseClient.from('courses').select('*').eq('id',id).single().then(({data:c})=>{ document.getElementById('buyInfo').textContent='الكورس: '+c.title+' - '+c.price+' جنيه'; document.getElementById('buyModal').classList.remove('hidden');});}
-async function submitOrderReal(){ let file=document.getElementById('receiptFile').files[0]; if(!file) return alert('ارفع صورة الإشعار أولاً 📸'); let {data:course}=await supabaseClient.from('courses').select('*').eq('id',currentBuyId).single(); let {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',currentUser.id).single(); let fileName=Date.now()+'-'+file.name; let {error:upErr}=await supabaseClient.storage.from('receipts').upload(fileName,file); if(upErr) return alert('خطأ رفع الصورة: '+upErr.message); let {data:pub}=supabaseClient.storage.from('receipts').getPublicUrl(fileName); let {error}=await supabaseClient.from('orders').insert({course_id:currentBuyId,course_title:course.title,buyer_id:currentUser.id,buyer_name:prof?.full_name||currentUser.email,amount:course.price,receipt_url:pub.publicUrl,status:'pending'}); if(error) return alert('خطأ: '+error.message); alert('✅ اترسل طلبك الحقيقي'); document.getElementById('buyModal').classList.add('hidden'); renderMyOrdersReal(); }
-async function renderMyOrdersReal(){ if(!currentUser) return; let {data}=await supabaseClient.from('orders').select('*').eq('buyer_id',currentUser.id).order('created_at',{ascending:false}); let el=document.getElementById('myOrdersList'); if(!el) return; if(!data||data.length===0){el.innerHTML='<p class="small">ما عندك طلبات.</p>';return;} el.innerHTML=data.map(o=>`<div class="card"><h3>${escapeHtml(o.course_title)}</h3><p>المبلغ: ${o.amount} | الحالة: ${o.status==='pending'?'⏳ بانتظار الأدمن':o.status==='approved'?'✅ مقبول':'❌ مرفوض'}</p>${o.receipt_url?`<a href="${o.receipt_url}" target="_blank">📸 شوف صورة الإشعار</a>`:''}</div>`).join(''); }
-async function renderMyCoursesReal(){ if(!currentUser) return; let {data}=await supabaseClient.from('courses').select('*').eq('author_id',currentUser.id).order('created_at',{ascending:false}); let el=document.getElementById('myCoursesList'); if(!el) return; if(!data||data.length===0){el.innerHTML='<p class="small">لسه ما عندك كورسات.</p>';return;} el.innerHTML=data.map(c=>`<div class="card"><h3>${escapeHtml(c.title)}</h3><p class="small">الحالة: ${c.status==='approved'?'✅ منشور':c.status==='pending'?'⏳ بانتظار الأدمن':'❌ مرفوض'}</p></div>`).join(''); }
-supabaseClient.auth.getSession().then(({data})=>{if(data.session) enterAppReal(data.session.user); else renderCourses();});
+
+function showMsg(t, color="green"){
+  document.getElementById("msg").style.color = color;
+  document.getElementById("msg").innerText = t;
+}
+
+function showHome(user){
+  document.getElementById("authBox").classList.add("hidden");
+  document.getElementById("homeBox").classList.remove("hidden");
+  document.getElementById("welcome").innerText = "أهلاً بيك في نور بوك 👋";
+  document.getElementById("userEmail").innerText = user.email;
+}
+
+// تسجيل حساب جديد - بدون كود وبدون رابط
+async function register(){
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if(!name || !phone || !email || !password){
+    showMsg("املا كل الخانات أول", "red"); return;
+  }
+  if(!email.includes("@") || !email.includes(".")){
+    showMsg("الإيميل غلط، اكتبو زي ahmed123@gmail.com", "red"); return;
+  }
+
+  showMsg("جاري إنشاء حسابك...");
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: { data: { full_name: name, phone: phone } }
+  });
+
+  if(error){
+    // لو الإيميل مسجل قبل كده، حاول دخول طوالي
+    if(error.message.includes("already registered")){
+      showMsg("الإيميل ده مسجل قبل كده، جاري دخولك...");
+      login();
+      return;
+    }
+    showMsg("خطأ: " + error.message, "red"); return;
+  }
+
+  // لو Supabase قافل تأكيد الإيميل، حيدخلك طوالي
+  if(data.session){
+    showMsg("تم إنشاء حسابك بنجاح ✅");
+    showHome(data.user);
+  } else {
+    // لو لسه التأكيد شغال، حاول دخول طوالي برضو
+    showMsg("تم إنشاء حسابك، جاري دخولك...");
+    login();
+  }
+}
+
+// دخول
+async function login(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  if(!email || !password){ showMsg("اكتب الإيميل وكلمة السر", "red"); return; }
+
+  showMsg("جاري الدخول...");
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if(error){ showMsg("الإيميل أو كلمة السر غلط", "red"); return; }
+  showHome(data.user);
+}
+
+async function logout(){
+  await supabaseClient.auth.signOut();
+  location.reload();
+}
+
+// لو المستخدم مسجل دخول قبل كده، ادخلو طوالي
+supabaseClient.auth.getSession().then(({data})=>{
+  if(data.session) showHome(data.session.user);
+});
 </script>
 </body>
 </html>
