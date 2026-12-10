@@ -21,8 +21,7 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 <body>
 <header id="mainHeader" class="hidden"><div class="logo">نور بوك 📚🎬</div><div>⭐ نقاطك: <span id="xpTop">0</span> XP</div><nav><button class="active" onclick="show('home',this)">الرئيسية</button><button onclick="show('createCourse',this)">+ كورس جديد</button><button onclick="show('myCourses',this)">كورساتي</button><button onclick="show('myOrders',this)">طلباتي</button><button onclick="show('exam',this)">الامتحان النهائي</button><button onclick="show('cert',this)">شهادتي</button><button onclick="show('settings',this)">⚙️ الإعدادات</button></nav></header>
 <div class="container">
-<div id="loginScreen"><div class="card"><div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">تسجيل حقيقي - بالإيميل أو الجوال، وكلمة السر هي المصحح - بدون OTP</p></div>
-
+<div id="loginScreen"><div class="card"><div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">تسجيل حقيقي - بالإيميل أو الجوال وكلمة السر</p></div>
 <div id="signupBox">
 <input id="fullName" placeholder="الاسم الكامل الثلاثي *" oninput="validateAll()"><div id="nameMsg" class="okmsg"></div>
 <input id="phoneInput" placeholder="رقم الجوال - 0912345678" inputmode="numeric" maxlength="10" oninput="validateAll()"><div id="phoneMsg" class="okmsg"></div>
@@ -33,7 +32,6 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 <button class="btn" id="signupBtn" onclick="realSignup()">إنشاء حساب حقيقي ✅</button>
 <button class="btn-gray" onclick="switchLoginMode()">عندي حساب - دخول ⬇️</button>
 </div>
-
 <div id="loginBox" class="hidden">
 <p style="text-align:center;font-weight:800">تسجيل الدخول</p>
 <input id="loginName" placeholder="الاسم الكامل الثلاثي *" oninput="validateLogin()"><div id="loginNameMsg" class="okmsg"></div>
@@ -41,18 +39,15 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 <div class="login-choice"><button id="choiceEmail" class="active" onclick="setLoginChoice('email')">📧 بالإيميل</button><button id="choicePhone" onclick="setLoginChoice('phone')">📱 برقم الجوال</button></div>
 <div id="loginEmailWrap"><input id="loginEmail" placeholder="إيميلك - ahmed@gmail.com" oninput="validateLogin()"><div id="loginEmailMsg" class="okmsg"></div></div>
 <div id="loginPhoneWrap" class="hidden"><input id="loginPhone" placeholder="رقم جوالك - 0912345678" inputmode="numeric" maxlength="10" oninput="validateLogin()"><div id="loginPhoneMsg" class="okmsg"></div></div>
-<input id="loginPass" type="password" placeholder="كلمة السر - هي المصحح 🔑" oninput="validateLogin()"><div id="loginPassMsg" class="okmsg"></div>
+<input id="loginPass" type="password" placeholder="كلمة السر 🔑" oninput="validateLogin()"><div id="loginPassMsg" class="okmsg"></div>
 <p id="loginErr" class="error"></p>
 <button class="btn" id="loginBtn" onclick="realLogin()" disabled>دخول ✅</button>
 <button class="btn-gray" onclick="switchLoginMode()">ما عندي حساب - إنشاء حساب ⬆️</button>
 </div>
 </div></div>
-
 <div id="appContent" class="hidden">
 <div id="home"><div class="card"><h2>أهلاً بيك يا <span id="welcomeName"></span> 👋</h2><p>⭐ نقاطك: <b id="xpHome">0</b> XP | حسابك: <b id="userEmailShow"></b></p><button class="btn" onclick="show('createCourse',null)">+ اعمل كورس جديد 🎬</button></div><div class="card"><h3>🔍 ابحث في الكورسات</h3><input id="searchCourse" placeholder="اكتب اسم كورس..." oninput="renderCourses()"><select id="filterCat" onchange="renderCourses()"><option value="">كل المجالات</option><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select></div><div id="coursesList"></div></div>
-<div id="createCourse" class="hidden"><div class="card"><h2>اعمل كورسك 📚🎬 - 10 فيديوهات</h2><input id="newCourseTitle" placeholder="اسم الكورس *"><textarea id="newCourseDesc" placeholder="وصف الكورس"></textarea><select id="newCourseCat"><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select><select id="newCoursePriceType"><option value="مجاني">مجاني</option><option value="مدفوع">مدفوع</option></select><input id="newCoursePrice" type="number" placeholder="السعر بالجنيه">
-<div id="lessonsInputs"></div>
-<button class="btn" onclick="createCourseReal()">إرسال للأدمن للمراجعة ⏳</button></div></div>
+<div id="createCourse" class="hidden"><div class="card"><h2>اعمل كورسك 📚🎬 - 10 فيديوهات</h2><input id="newCourseTitle" placeholder="اسم الكورس *"><textarea id="newCourseDesc" placeholder="وصف الكورس"></textarea><select id="newCourseCat"><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select><select id="newCoursePriceType"><option value="مجاني">مجاني</option><option value="مدفوع">مدفوع</option></select><input id="newCoursePrice" type="number" placeholder="السعر بالجنيه"><div id="lessonsInputs"></div><button class="btn" onclick="createCourseReal()">إرسال للأدمن للمراجعة ⏳</button></div></div>
 <div id="myCourses" class="hidden"><div class="card"><h2>كورساتي 📖</h2><div id="myCoursesList"></div></div></div>
 <div id="myOrders" class="hidden"><div class="card"><h2>طلباتي 🛒</h2><div id="myOrdersList"></div></div></div>
 <div id="lessons" class="hidden"><div class="card"><h2 id="currentCourseTitle">الكورس</h2><div id="currentCourseBody"></div><div id="progressBox"></div><div id="lessonsList"></div><div id="currentCourseBuy"></div></div></div>
@@ -63,7 +58,6 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 </div>
 <div id="buyModal" class="hidden"><div class="card"><h2>شراء الكورس 💰</h2><p id="buyInfo"></p><input type="file" id="receiptFile" accept="image/*"><button class="btn" onclick="submitOrderReal()">تأكيد الطلب بصورة الإشعار ✅</button><button class="btn-gray" onclick="document.getElementById('buyModal').classList.add('hidden')">إلغاء</button></div></div>
 </div>
-
 <script>
 const SUPABASE_URL = "https://gnkczzdoaguhoqkgstex.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_IMv0-y66geBwIN3gwidDvQ_5LNQkZN8";
@@ -110,7 +104,7 @@ function validateLogin(){
   else{var p=document.getElementById('loginPhone').value.trim(); okContact=/^09\d{8}$/.test(p); setField('loginPhone','loginPhoneMsg',okContact,'✅ الرقم صح','❌ الرقم لازم 09 + 10 أرقام');}
   var pass=document.getElementById('loginPass').value;
   var okPass=pass.length>=8;
-  setField('loginPass','loginPassMsg',okPass,'✅ كلمة السر مكتوبة - هي المصحح','❌ كلمة السر لازم 8 حروف');
+  setField('loginPass','loginPassMsg',okPass,'✅ كلمة السر مكتوبة','❌ كلمة السر لازم 8 حروف');
   document.getElementById('loginBtn').disabled=!(okName && okContact && okPass);
   return okName && okContact && okPass;
 }
@@ -120,7 +114,7 @@ async function realSignup(){
   var phone=document.getElementById('phoneInput').value.trim();
   var email=document.getElementById('emailInput').value.trim().toLowerCase();
   var pass=document.getElementById('passwordInput').value;
-  var res=await supabaseClient.auth.signUp({email:email,password:pass,options:{data:{full_name:name,phone:phone}}});
+  var res=await supabaseClient.auth.signUp({email:email,password:pass,options:{data:{full_name:name,[STRIPPED]
   if(res.error) return showErr('خطأ: '+res.error.message);
   alert('✅ اتعمل حسابك! اعمل دخول هسي');
   switchLoginMode();
@@ -140,7 +134,7 @@ async function realLogin(){
     if(pres.data.full_name && pres.data.full_name.trim().toLowerCase()!==name.toLowerCase()){ var er2=document.getElementById('loginErr'); er2.textContent='❌ الاسم ما مطابق للجوال ده'; er2.style.display='block'; return; }
   }
   var lres=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
-  if(lres.error){ var er3=document.getElementById('loginErr'); er3.textContent='❌ كلمة السر غلط - هي المصحح'; er3.style.display='block'; return; }
+  if(lres.error){ var er3=document.getElementById('loginErr'); er3.textContent='❌ كلمة السر غلط'; er3.style.display='block'; return; }
   enterAppReal(lres.data.user);
 }
 async function enterAppReal(user){
@@ -166,7 +160,6 @@ async function enterAppReal(user){
 }
 function updateXP(x){['xpTop','xpHome','xpSettings'].forEach(function(id){var e=document.getElementById(id); if(e) e.textContent=x;});}
 async function realLogout(){await supabaseClient.auth.signOut(); location.reload();}
-// بنك أسئلة مختصر - بيتكرر عشان يعمل 50
 var QBANK={
 "برمجة":[{q:"شنو معنى HTML؟",o:["لغة تنسيق صفحات الويب","لغة ذكاء اصطناعي","قاعدة بيانات","نظام تشغيل"],a:0},{q:"CSS بتستخدم لشنو؟",o:["تنسيق الصفحة","حفظ البيانات","فيروس","ألعاب"],a:0},{q:"أي واحد لغة برمجة؟",o:["Python","Word","Excel","Photoshop"],a:0},{q:"شنو معنى Bug؟",o:["خطأ في الكود","حشرة فقط","حماية","متصفح"],a:0},{q:"أي وسم يعمل رابط؟",o:["<a>","<p>","<div>","<img>"],a:0},{q:"شنو معنى API؟",o:["واجهة لربط التطبيقات","كمبيوتر","لعبة","متصفح"],a:0},{q:"JS بتشتغل وين؟",o:["في المتصفح","في الثلاجة","في الطابعة","في الراديو"],a:0},{q:"شنو هي Loop؟",o:["تكرار تنفيذ كود","حذف كود","تلوين","تحميل"],a:0},{q:"الـ Array هي؟",o:["قائمة قيم","صورة","كلمة سر","موقع"],a:0},{q:"شنو معنى Frontend؟",o:["الواجهة البشوفها المستخدم","السيرفر","قاعدة البيانات","الكهرباء"],a:0}],
 "انجليزي":[{q:"Opposite of 'hot'?",o:["Cold","Big","Fast","Happy"],a:0},{q:"'I ___ a student'",o:["am","is","are","be"],a:0},{q:"Plural of 'book'?",o:["books","bookes","bookz","book"],a:0},{q:"Past of 'go'?",o:["went","goed","going","goes"],a:0},{q:"'cat' in Arabic?",o:["قطة","كلب","طائر","سمكة"],a:0},{q:"Opposite of 'big'?",o:["small","tall","long","wide"],a:0},{q:"Past of 'eat'?",o:["ate","eated","eating","eats"],a:0},{q:"'water'?",o:["ماء","نار","هواء","تراب"],a:0},{q:"Plural of 'child'?",o:["children","childs","childes","child"],a:0},{q:"'sun'?",o:["شمس","قمر","نجمة","سحابة"],a:0}],
@@ -174,7 +167,6 @@ var QBANK={
 "محاسبة":[{q:"المعادلة المحاسبية؟",o:["الأصول = الخصوم + حقوق الملكية","الأصول = الخصوم - الملكية","الربح = الخسارة","الدخل = المصروف"],a:0},{q:"الربح؟",o:["الإيراد - المصروف","المصروف - الإيراد","الأصول + الخصوم","الدين فقط"],a:0},{q:"الأصل؟",o:["شيء تملكه الشركة وله قيمة","دين","خسارة","مصروف"],a:0},{q:"الخصم؟",o:["التزام على الشركة","أصل","ربح","إيراد"],a:0},{q:"الإيراد؟",o:["دخل من بيع أو خدمة","خسارة","دين","مصروف"],a:0},{q:"المصروف؟",o:["تكلفة تشغيل الشركة","ربح","أصل","دخل"],a:0},{q:"رأس المال؟",o:["مال بدأ به المشروع","دين","خسارة","مصروف"],a:0},{q:"القيد المزدوج؟",o:["كل عملية لها مدين ودائن","عملية واحدة","لا قيد","قيد رسم"],a:0},{q:"الصندوق؟",o:["النقدية المتوفرة","البنك فقط","الدين","الخسارة"],a:0},{q:"البنك؟",o:["حساب أموال الشركة في البنك","مصروف","أصل ثابت فقط","لا شيء"],a:0}],
 "أخرى":[{q:"عاصمة السودان؟",o:["الخرطوم","القاهرة","الرياض","دبي"],a:0},{q:"أيام الأسبوع؟",o:["7","5","6","10"],a:0},{q:"أكبر كوكب؟",o:["المشتري","المريخ","الأرض","الزهرة"],a:0},{q:"لون السماء؟",o:["أزرق","أخضر","أحمر","أسود"],a:0},{q:"أول سورة؟",o:["الفاتحة","البقرة","يس","الكهف"],a:0},{q:"أسرع حيوان بري؟",o:["الفهد","الأسد","الحصان","الفيل"],a:0},{q:"شهور السنة؟",o:["12","10","11","13"],a:0},{q:"أكبر قارة؟",o:["آسيا","أفريقيا","أوروبا","أمريكا"],a:0},{q:"حروف العربية؟",o:["28","26","30","25"],a:0},{q:"عملة السودان؟",o:["الجنيه","الدينار","الريال","الدرهم"],a:0}]
 };
-// بناء خانات 10 دروس
 (function(){
   var box=document.getElementById('lessonsInputs');
   var html='';
