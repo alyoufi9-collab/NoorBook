@@ -25,7 +25,7 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 <body>
 <header id="mainHeader" class="hidden"><div class="logo">نور بوك 📚🎬</div><div>⭐ نقاطك: <span id="xpTop">0</span> XP</div><nav><button class="active" onclick="show('home',this)">الرئيسية</button><button onclick="show('createCourse',this)">+ كورس جديد</button><button onclick="show('myCourses',this)">كورساتي</button><button onclick="show('myOrders',this)">طلباتي</button><button onclick="show('exam',this)">الامتحان النهائي</button><button onclick="show('cert',this)">شهادتي</button><button onclick="show('settings',this)">⚙️ الإعدادات</button></nav></header>
 <div class="container">
-<div id="loginScreen"><div class="card"><div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">تسجيل حقيقي - بالإيميل أو الجوال وكلمة السر</p></div>
+<div id="loginScreen"><div class="card"><div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">سجل مرة واحدة وادخل طوالي - بالإيميل أو الجوال وكلمة السر</p></div>
 <div id="signupBox">
 <input id="fullName" placeholder="الاسم الكامل الثلاثي *" oninput="validateAll()"><div id="nameMsg" class="okmsg"></div>
 <input id="phoneInput" placeholder="رقم الجوال - 0912345678" inputmode="numeric" maxlength="10" oninput="validateAll()"><div id="phoneMsg" class="okmsg"></div>
@@ -33,7 +33,7 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 <input id="passwordInput" type="password" placeholder="كلمة السر - 8 لي 20 حرف، حرف كبير + صغير + رقم" maxlength="20" oninput="validateAll()">
 <div class="pass-bar-box"><div id="passBar"></div></div><div id="passText">اكتب كلمة سر قوية</div><div id="passMsg" class="okmsg"></div>
 <p id="authErr" class="error"></p>
-<button class="btn" id="signupBtn" onclick="realSignup()">إنشاء حساب حقيقي ✅</button>
+<button class="btn" id="signupBtn" onclick="realSignup()" disabled>إنشاء حساب ودخول طوالي ✅</button>
 <button class="btn-gray" onclick="switchLoginMode()">عندي حساب - دخول ⬇️</button>
 </div>
 <div id="loginBox" class="hidden">
@@ -51,11 +51,11 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 </div></div>
 <div id="appContent" class="hidden">
 <div id="home"><div class="card"><h2>أهلاً بيك يا <span id="welcomeName"></span> 👋</h2><p>⭐ نقاطك: <b id="xpHome">0</b> XP | حسابك: <b id="userEmailShow"></b></p><button class="btn" onclick="show('createCourse',null)">+ اعمل كورس جديد 🎬</button></div><div class="card"><h3>🔍 ابحث في الكورسات</h3><input id="searchCourse" placeholder="اكتب اسم كورس..." oninput="renderCourses()"><select id="filterCat" onchange="renderCourses()"><option value="">كل المجالات</option><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select></div><div id="coursesList"></div></div>
-<div id="createCourse" class="hidden"><div class="card"><h2>اعمل كورسك 📚🎬 - 10 فيديوهات</h2><input id="newCourseTitle" placeholder="اسم الكورس *"><textarea id="newCourseDesc" placeholder="وصف الكورس"></textarea><select id="newCourseCat"><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select><select id="newCoursePriceType"><option value="مجاني">مجاني</option><option value="مدفوع">مدفوع</option></select><input id="newCoursePrice" type="number" placeholder="السعر بالجنيه">
-<h3>📲 قروبات التلغرام الخاصة بالكورس ده - مشفرة 🔒</h3><p class="small">أي كورس عندو قروباتو براهو، اكتب روابطك انت هنا، حتتخزن مشفرة وما بتظهر لأي زول في الكود</p>
-<div class="tele-label"><label>👩‍🎓 مجموعة مناقشات النساء - للدروس</label><input id="newTelegramWomen" placeholder="رابط قروب النساء - https://t.me/..."><p class="small">لو ما عندك قروب نساء، خليها فاضية</p></div>
-<div class="tele-label"><label>👨‍🎓 مجموعة مناقشات الرجال - للدروس</label><input id="newTelegramMen" placeholder="رابط قروب الرجال - https://t.me/..."><p class="small">لو ما عندك قروب رجال، خليها فاضية</p></div>
-<div class="tele-label"><label>📞 التواصل مع مشرف القناة</label><input id="newTelegramAdmin" placeholder="رابط المشرف - https://t.me/اسمك"><p class="small">ده رابطك انت كمشرف، الطلاب حيتواصلو معاك بيهو</p></div>
+<div id="createCourse" class="hidden"><div class="card"><h2>اعمل كورسك 📚🎬 - 10 فيديوهات يوتيوب</h2><input id="newCourseTitle" placeholder="اسم الكورس *"><textarea id="newCourseDesc" placeholder="وصف الكورس"></textarea><select id="newCourseCat"><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select><select id="newCoursePriceType"><option value="مجاني">مجاني</option><option value="مدفوع">مدفوع</option></select><input id="newCoursePrice" type="number" placeholder="السعر بالجنيه">
+<h3>📲 قروبات التلغرام الخاصة بالكورس ده - مشفرة 🔒</h3><p class="small">أي كورس عندو قروباتو براهو، اكتب روابطك انت هنا</p>
+<div class="tele-label"><label>👩‍🎓 مجموعة مناقشات النساء - للدروس</label><input id="newTelegramWomen" placeholder="رابط قروب النساء - https://t.me/..."></div>
+<div class="tele-label"><label>👨‍🎓 مجموعة مناقشات الرجال - للدروس</label><input id="newTelegramMen" placeholder="رابط قروب الرجال - https://t.me/..."></div>
+<div class="tele-label"><label>📞 التواصل مع مشرف القناة</label><input id="newTelegramAdmin" placeholder="رابط المشرف - https://t.me/اسمك"></div>
 <div id="lessonsInputs"></div><button class="btn" onclick="createCourseReal()">إرسال للأدمن للمراجعة ⏳</button></div></div>
 <div id="myCourses" class="hidden"><div class="card"><h2>كورساتي 📖</h2><div id="myCoursesList"></div></div></div>
 <div id="myOrders" class="hidden"><div class="card"><h2>طلباتي 🛒</h2><div id="myOrdersList"></div></div></div>
@@ -71,7 +71,6 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 const SUPABASE_URL = "https://gnkczzdoaguhoqkgstex.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_IMv0-y66geBwIN3gwidDvQ_5LNQkZN8";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-// تشفير وفك تشفير الروابط
 function encLink(url){ if(!url) return ''; try{ return btoa(unescape(encodeURIComponent(url))); }catch(e){ return url; } }
 function decLink(code){ if(!code) return ''; try{ if(code.indexOf('http')===0) return code; return decodeURIComponent(escape(atob(code))); }catch(e){ return code; } }
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
@@ -128,8 +127,12 @@ async function realSignup(){
   var pass=document.getElementById('passwordInput').value;
   var res=await supabaseClient.auth.signUp({email:email,password:pass,options:{data:{full_name:name,[STRIPPED]
   if(res.error){ showErr('خطأ: '+res.error.message); return; }
-  alert('✅ اتعمل حسابك! اعمل دخول هسي');
-  switchLoginMode();
+  var user=res.data.user;
+  if(res.data.session && user){ enterAppReal(user); return; }
+  var lres=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
+  if(lres.data && lres.data.user){ enterAppReal(lres.data.user); return; }
+  if(lres.error){ showErr('اتعمل حسابك، بس فعل إيميلك أولاً ثم اعمل دخول: '+lres.error.message); switchLoginMode(); return; }
+  enterAppReal(user);
 }
 async function realLogin(){
   if(!validateLogin()) return;
@@ -182,7 +185,7 @@ var QBANK={
 (function(){
   var box=document.getElementById('lessonsInputs');
   var html='';
-  for(var i=1;i<=10;i++){ html+='<h3>🎬 الدرس '+i+'</h3><input id="lessonTitle'+i+'" placeholder="اسم الدرس '+i+'"><input id="lessonVideo'+i+'" placeholder="رابط يوتيوب الدرس '+i+'">'; }
+  for(var i=1;i<=10;i++){ html+='<h3>🎬 الدرس '+i+' - فيديو يوتيوب</h3><input id="lessonTitle'+i+'" placeholder="اسم الدرس '+i+'"><input id="lessonVideo'+i+'" placeholder="رابط يوتيوب الدرس '+i+' - https://www.youtube.com/watch?v=...">'; }
   box.innerHTML=html;
 })();
 async function renderCourses(){
@@ -208,7 +211,6 @@ async function createCourseReal(){
   var lessons=[];
   for(var i=1;i<=10;i++){ lessons.push({title:document.getElementById('lessonTitle'+i).value||('الدرس '+i), video:document.getElementById('lessonVideo'+i).value.trim()}); }
   var authorName = pres.data ? pres.data.full_name : currentUser.email;
-  // تشفير روابط التلغرام قبل الحفظ
   var tw = encLink(document.getElementById('newTelegramWomen').value.trim());
   var tm = encLink(document.getElementById('newTelegramMen').value.trim());
   var ta = encLink(document.getElementById('newTelegramAdmin').value.trim());
