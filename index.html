@@ -12,6 +12,7 @@ header{background:#1e293b;padding:14px;text-align:center;position:sticky;top:0}
 nav{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap} nav button{background:#334155;color:#fff;border:none;padding:7px 12px;border-radius:20px;cursor:pointer} nav button.active{background:#facc15;color:#000;font-weight:700}
 .container{max-width:900px;margin:auto;padding:14px} .card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
 .btn{background:#facc15;color:#000;border:none;padding:12px;width:100%;border-radius:10px;font-weight:800;cursor:pointer;margin-top:8px} .btn:disabled{background:#555;color:#999} .btn-gray{background:#334155;color:#fff;border:none;padding:10px;width:100%;border-radius:10px;cursor:pointer;margin-top:8px}
+.btn-link{background:none;border:none;color:#facc15;cursor:pointer;text-decoration:underline;font-size:14px;margin-top:10px}
 input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:7px 0;background:#fff;color:#000} input.valid{outline:3px solid #22c55e} input.invalid{outline:3px solid #ef4444} .hidden{display:none} .small{font-size:12px;opacity:.7} .center{text-align:center} .error{color:#ff6b6b;font-size:13px;font-weight:700;display:none} .okmsg{font-size:13px;font-weight:700}
 .pass-bar-box{height:10px;background:#334155;border-radius:20px;overflow:hidden;margin:6px 0;direction:rtl} #passBar{height:100%;width:0%;background:#ef4444;transition:.3s;float:right} #passText{font-size:13px;font-weight:700}
 .quiz-opt{display:block;width:100%;text-align:right;background:#334155;color:#fff;border:2px solid transparent;padding:12px;border-radius:12px;margin:6px 0;cursor:pointer} .quiz-opt.selected{background:#facc15;color:#000;font-weight:700} .badge{background:#facc15;color:#000;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800} .timer{background:#ef4444;color:#fff;padding:8px;border-radius:10px;text-align:center;font-weight:800;font-size:18px} .correct{border:2px solid #22c55e!important} .wrong{border:2px solid #ef4444!important} iframe{width:100%;height:220px;border-radius:12px;border:none;background:#000} .video-label{background:#ef4444;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}
@@ -19,21 +20,56 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;mar
 .tele-btn{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:10px;font-weight:800;margin:7px 0;color:#fff}
 .tele-btn.women{background:#ec4899} .tele-btn.men{background:#22c55e} .tele-btn.admin{background:#f59e0b;color:#000}
 .tele-label{background:#1e293b;border:2px solid #229ED9;border-radius:10px;padding:10px;margin:8px 0}
+.tab-btn{background:#334155;color:#fff;border:none;padding:10px;flex:1;border-radius:10px;cursor:pointer;font-weight:700} .tab-btn.active{background:#facc15;color:#000}
+.pass-wrap{position:relative;display:flex;align-items:center} .pass-wrap input{padding-left:48px} .eye-btn{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:#eee;border:none;width:38px;height:38px;border-radius:10px;font-size:19px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.eye-btn:active{background:#facc15}
 </style>
 </head>
 <body>
 <header id="mainHeader" class="hidden"><div class="logo">نور بوك 📚🎬</div><div>⭐ نقاطك: <span id="xpTop">0</span> XP</div><nav><button class="active" onclick="show('home',this)">الرئيسية</button><button onclick="show('createCourse',this)">+ كورس جديد</button><button onclick="show('myCourses',this)">كورساتي</button><button onclick="show('myOrders',this)">طلباتي</button><button onclick="show('exam',this)">الامتحان النهائي</button><button onclick="show('cert',this)">شهادتي</button><button onclick="show('settings',this)">⚙️ الإعدادات</button><button id="adminNavBtn" class="hidden" onclick="show('admin',this);loadAdmin()">👑 الأدمن</button></nav></header>
 <div class="container">
-<div id="loginScreen"><div class="card"><div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">واجهة واحدة - سجل وادخل طوالي</p><p id="configWarn" class="error" style="display:none">⚠️ لسه ما ركبت رابط Supabase</p></div>
+<div id="loginScreen"><div class="card"><div class="center"><div style="font-size:50px">📚</div><h2>نور بوك | NoorBook</h2><p class="small">سجل أو ادخل - بإيميلك الحقيقي</p><p id="configWarn" class="error" style="display:none">⚠️ لسه ما ركبت رابط Supabase</p></div>
+
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<button class="tab-btn active" id="tabSignup" onclick="switchTab('signup')">✨ حساب جديد</button>
+<button class="tab-btn" id="tabLogin" onclick="switchTab('login')">🔑 تسجيل دخول</button>
+</div>
+
 <div id="signupBox">
 <input id="fullName" placeholder="الاسم الكامل الثلاثي *" oninput="validateAll()"><div id="nameMsg" class="okmsg"></div>
 <input id="phoneInput" placeholder="رقم الجوال - 0912345678" inputmode="numeric" maxlength="10" oninput="validateAll()"><div id="phoneMsg" class="okmsg"></div>
 <input id="emailInput" placeholder="البريد الإلكتروني - name@gmail.com" oninput="validateAll()"><div id="emailMsg" class="okmsg"></div>
-<input id="passwordInput" type="password" placeholder="كلمة السر - 8 لي 20 حرف، حرف كبير + صغير + رقم" maxlength="20" oninput="validateAll()">
+<div class="pass-wrap"><input id="passwordInput" type="password" placeholder="كلمة السر - 8 لي 20 حرف، حرف كبير + صغير + رقم" maxlength="20" oninput="validateAll()"><button class="eye-btn" type="button" onmousedown="showPass('passwordInput',true)" onmouseup="showPass('passwordInput',false)" onmouseleave="showPass('passwordInput',false)" ontouchstart="showPass('passwordInput',true)" ontouchend="showPass('passwordInput',false)" ontouchcancel="showPass('passwordInput',false)">👁️</button></div>
+<p class="small">👆 داعس على العين عشان تشوف كلمة السر، ارفع يدك بترجع مخفية</p>
 <div class="pass-bar-box"><div id="passBar"></div></div><div id="passText">اكتب كلمة سر قوية</div><div id="passMsg" class="okmsg"></div>
 <p id="authErr" class="error"></p>
 <button class="btn" id="signupBtn" onclick="realSignup()" disabled>إنشاء حساب ودخول طوالي ✅</button>
 </div>
+
+<div id="loginBox" class="hidden">
+<input id="loginEmail" placeholder="إيميلك - name@gmail.com">
+<div class="pass-wrap"><input id="loginPassword" type="password" placeholder="كلمة السر"><button class="eye-btn" type="button" onmousedown="showPass('loginPassword',true)" onmouseup="showPass('loginPassword',false)" onmouseleave="showPass('loginPassword',false)" ontouchstart="showPass('loginPassword',true)" ontouchend="showPass('loginPassword',false)" ontouchcancel="showPass('loginPassword',false)">👁️</button></div>
+<p id="loginErr" class="error"></p>
+<button class="btn" onclick="realLogin()">دخول 🔑</button>
+<button class="btn-link" onclick="showForgot()">نسيت كلمة السر؟ اضغط هنا 🔑</button>
+</div>
+
+<div id="forgotBox" class="hidden">
+<h3 class="center">🔑 نسيت كلمة السر؟</h3>
+<p class="small center">اكتب إيميلك، حنرسل ليك رابط تغير بيهو كلمة السر</p>
+<input id="forgotEmail" placeholder="إيميلك - name@gmail.com">
+<p id="forgotMsg" class="okmsg center"></p>
+<button class="btn" onclick="sendReset()">أرسل رابط تغيير كلمة السر 📧</button>
+<button class="btn-gray" onclick="switchTab('login')">رجوع لتسجيل الدخول</button>
+</div>
+
+<div id="resetBox" class="hidden">
+<h3 class="center">🔑 اكتب كلمة سر جديدة</h3>
+<div class="pass-wrap"><input id="newPassInput" type="password" placeholder="كلمة سر جديدة - 8 لي 20 حرف" maxlength="20"><button class="eye-btn" type="button" onmousedown="showPass('newPassInput',true)" onmouseup="showPass('newPassInput',false)" onmouseleave="showPass('newPassInput',false)" ontouchstart="showPass('newPassInput',true)" ontouchend="showPass('newPassInput',false)" ontouchcancel="showPass('newPassInput',false)">👁️</button></div>
+<p id="resetMsg" class="okmsg center"></p>
+<button class="btn" onclick="doResetPassword()">حفظ كلمة السر الجديدة ✅</button>
+</div>
+
 </div></div>
 <div id="appContent" class="hidden">
 <div id="home"><div class="card"><h2>أهلاً بيك يا <span id="welcomeName"></span> 👋</h2><p>⭐ نقاطك: <b id="xpHome">0</b> XP | حسابك: <b id="userEmailShow"></b></p><button class="btn" onclick="show('createCourse',null)">+ اعمل كورس جديد 🎬</button></div><div class="card"><h3>🔍 ابحث في الكورسات</h3><input id="searchCourse" placeholder="اكتب اسم كورس..." oninput="renderCourses()"><select id="filterCat" onchange="renderCourses()"><option value="">كل المجالات</option><option>برمجة</option><option>انجليزي</option><option>رياضيات</option><option>محاسبة</option><option>أخرى</option></select></div><div id="coursesList"></div></div>
@@ -65,6 +101,7 @@ try{
     var w=document.getElementById('configWarn'); if(w) w.style.display='block';
   }
 }catch(e){ var w2=document.getElementById('configWarn'); if(w2) w2.style.display='block'; }
+function showPass(id,show){ var inp=document.getElementById(id); if(!inp) return; inp.type = show ? 'text' : 'password'; }
 function encLink(url){ if(!url) return ''; try{ return btoa(unescape(encodeURIComponent(url))); }catch(e){ return url; } }
 function decLink(code){ if(!code) return ''; try{ if(code.indexOf('http')===0) return code; return decodeURIComponent(escape(atob(code))); }catch(e){ return code; } }
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
@@ -73,6 +110,19 @@ var currentUser=null, currentCourse=null, currentLessonIdx=0, lessonQuizData=[],
 var TOTAL_LESSONS=10, FINAL_COUNT=50;
 function isAdmin(){ return currentIsAdmin===true; }
 function show(id,btn){document.querySelectorAll('#appContent > div').forEach(function(d){d.classList.add('hidden');}); var t=document.getElementById(id); if(t) t.classList.remove('hidden'); document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');}); if(btn) btn.classList.add('active'); window.scrollTo(0,0);}
+function switchTab(mode){
+  document.getElementById('signupBox').classList.toggle('hidden', mode!=='signup');
+  document.getElementById('loginBox').classList.toggle('hidden', mode!=='login');
+  document.getElementById('forgotBox').classList.add('hidden');
+  document.getElementById('resetBox').classList.add('hidden');
+  document.getElementById('tabSignup').classList.toggle('active', mode==='signup');
+  document.getElementById('tabLogin').classList.toggle('active', mode==='login');
+}
+function showForgot(){
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('signupBox').classList.add('hidden');
+  document.getElementById('forgotBox').classList.remove('hidden');
+}
 function showErr(msg){var e=document.getElementById('authErr'); e.textContent=msg; e.style.display='block';}
 function setField(id,msgId,ok,okTxt,errTxt){var inp=document.getElementById(id); var msg=document.getElementById(msgId); if(!inp||!msg) return ok; if(inp.value.trim()===''){inp.classList.remove('valid','invalid'); msg.textContent=''; return false;} inp.classList.remove('valid','invalid'); inp.classList.add(ok?'valid':'invalid'); msg.textContent=ok?okTxt:errTxt; msg.style.color=ok?'#22c55e':'#ff6b6b'; return ok;}
 function validateAll(){
@@ -112,7 +162,7 @@ async function realSignup(){
   if(res.error && res.error.message.toLowerCase().indexOf('already')!==-1){
     var lres2=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
     if(lres2.data && lres2.data.user){ enterAppReal(lres2.data.user); return; }
-    showErr('الحساب ده موجود، بس كلمة السر غلط'); return;
+    showErr('الحساب ده موجود، بس كلمة السر غلط - دوس تسجيل دخول'); switchTab('login'); return;
   }
   if(res.error){ showErr('خطأ: '+res.error.message); return; }
   var user=res.data.user;
@@ -120,6 +170,34 @@ async function realSignup(){
   var lres=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
   if(lres.data && lres.data.user){ enterAppReal(lres.data.user); return; }
   if(user) enterAppReal(user);
+}
+async function realLogin(){
+  if(!supabaseClient) return;
+  var email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  var pass=document.getElementById('loginPassword').value;
+  var err=document.getElementById('loginErr');
+  if(!email || !pass){ err.textContent='اكتب إيميلك وكلمة السر'; err.style.display='block'; return; }
+  var res=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
+  if(res.error){ err.textContent='❌ الإيميل أو كلمة السر غلط - لو نسيتها دوس نسيت كلمة السر'; err.style.display='block'; return; }
+  if(res.data.user) enterAppReal(res.data.user);
+}
+async function sendReset(){
+  var email=document.getElementById('forgotEmail').value.trim().toLowerCase();
+  var msg=document.getElementById('forgotMsg');
+  if(!email || email.indexOf('@')===-1){ msg.textContent='❌ اكتب إيميلك صح'; msg.style.color='#ff6b6b'; return; }
+  var res=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo: window.location.origin + window.location.pathname});
+  if(res.error){ msg.textContent='❌ خطأ: '+res.error.message; msg.style.color='#ff6b6b'; return; }
+  msg.textContent='✅ رسلنا ليك رابط في إيميلك، افتح إيميلك ودوس الرابط'; msg.style.color='#22c55e';
+}
+async function doResetPassword(){
+  var np=document.getElementById('newPassInput').value;
+  var msg=document.getElementById('resetMsg');
+  if(np.length<8){ msg.textContent='❌ كلمة السر لازم 8 حروف على الأقل'; msg.style.color='#ff6b6b'; return; }
+  var res=await supabaseClient.auth.updateUser({password:np});
+  if(res.error){ msg.textContent='❌ '+res.error.message; msg.style.color='#ff6b6b'; return; }
+  msg.textContent='✅ اتغيرت كلمة السر، بتدخل هسي...'; msg.style.color='#22c55e';
+  var sess=await supabaseClient.auth.getSession();
+  if(sess.data.session) enterAppReal(sess.data.session.user);
 }
 async function enterAppReal(user){
   currentUser=user;
@@ -353,7 +431,18 @@ async function renderMyCoursesReal(){
   var data=res.data||[]; if(data.length===0){el.innerHTML='<p class="small">لسه ما عندك كورسات.</p>'; return;}
   el.innerHTML=data.map(function(c){return '<div class="card"><h3>'+escapeHtml(c.title)+'</h3><p class="small">الحالة: '+(c.status==='approved'?'✅ منشور':c.status==='pending'?'⏳ بانتظار الأدمن':'❌ مرفوض')+'</p></div>';}).join('');
 }
-if(supabaseClient){ supabaseClient.auth.getSession().then(function(res){if(res.data.session) enterAppReal(res.data.session.user);}); }
+if(supabaseClient){
+  supabaseClient.auth.onAuthStateChange(function(event, session){
+    if(event==='PASSWORD_RECOVERY'){
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('signupBox').classList.add('hidden');
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('forgotBox').classList.add('hidden');
+      document.getElementById('resetBox').classList.remove('hidden');
+    }
+  });
+  supabaseClient.auth.getSession().then(function(res){if(res.data.session) enterAppReal(res.data.session.user);});
+}
 </script>
 </body>
 </html>
